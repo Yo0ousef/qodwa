@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:qodwa/components/custom_text.dart';
+import 'package:qodwa/screens/details_screen.dart';
+import 'package:qodwa/values/screen_dimensions.dart';
+import 'package:qodwa/providers/person_provider.dart';
+
+class BrowsingScreen extends StatelessWidget {
+  const BrowsingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => PersonProvider()..fetchData(),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Center(
+            child: CustomText(
+              text:"من الصحابه",
+              fontSize: 35,
+            ),
+          ),
+        ),
+        body: Consumer<PersonProvider>(
+          builder: (context, personProvider, child) {
+            return personProvider.isLoading
+                ? Center(child: CircularProgressIndicator())
+                : Directionality(
+              textDirection: TextDirection.rtl,
+              child: ListView.builder(
+                itemCount: personProvider.personsList.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: screenWidth(context) * 0.05,
+                      vertical: screenHeight(context) * .01,
+                    ),
+                    child: Card(
+                      child: ListTile(
+                        title: Center(
+                          child: Text(
+                            personProvider.personsList[index].name,
+                          ),
+                        ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DetailsScreen(
+                                person: personProvider.personsList[index],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
