@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:qodwa/classes/persons.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/filter_card.dart';
 import 'package:qodwa/screens/details_screen.dart';
@@ -12,7 +13,7 @@ class BrowsingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => PersonProvider()..fetchData(),
+      create: (_) => PersonProvider()..getAllSa7aba(),
       child: Scaffold(
         appBar: AppBar(
           title: Center(

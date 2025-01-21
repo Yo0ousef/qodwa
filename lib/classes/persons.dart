@@ -3,7 +3,7 @@ import 'package:qodwa/classes/stories.dart';
 ///TODO: add story of death
 
 class Person {
-  final String id;
+  final int id;
   final String name;
   final String lineage;
   final List<Story> stories;
@@ -21,31 +21,31 @@ class Person {
     required this.description,
   });
 
-  factory Person.fromMap(Map<String, dynamic> map) {
-    var storyList = map['stories'] as List;
+  factory Person.fromJson(json) {
+    var storyList = json['stories'] as List;
     List<Story> stories =
         storyList.map((storyMap) => Story.fromMap(storyMap)).toList();
 
     return Person(
-      id: map['id'] ?? '',
-      name: map['name'] ?? '',
-      lineage: map['lineage'] ?? '',
+      id: json['id'] ?? '',
+      name: json['name'] ?? '',
+      lineage: json['lineage'] ?? '',
       stories: stories,
-      death: map['death']?? '',
-      children: map['children']?? '',
-      description: map['description'] ?? '',
+      death: json['death']?? '',
+      children: json['children']?? '',
+      description: json['description'] ?? '',
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'name': name,
-      'lineage': lineage,
-      'stories': stories.map((story) => story.toMap()).toList(),
-      'death': death,
-      'children': children,
-      'description':description,
-    };
-  }
+  // Map<String, dynamic> toMap() {
+  //   return {
+  //     'id': id,
+  //     'name': name,
+  //     'lineage': lineage,
+  //     'stories': stories.map((story) => story.toMap()).toList(),
+  //     'death': death,
+  //     'children': children,
+  //     'description':description,
+  //   };
+  // }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:qodwa/values/screen_dimensions.dart';
-
+import 'package:qodwa/providers/person_provider.dart';
 class FilterCard extends StatelessWidget {
   const FilterCard({super.key});
 
@@ -18,7 +17,8 @@ class FilterCard extends StatelessWidget {
                     Text('رجال'),
                   ],
                 ),
-                onTap: (){},
+                onTap: (){
+                },
               ),
               
             ),
