@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:qodwa/classes/persons.dart';
 import 'package:qodwa/components/custom_text.dart';
+import 'package:qodwa/components/filter_card.dart';
 import 'package:qodwa/screens/details_screen.dart';
 import 'package:qodwa/values/screen_dimensions.dart';
 import 'package:qodwa/providers/person_provider.dart';
@@ -11,12 +13,12 @@ class BrowsingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => PersonProvider()..fetchData(),
+      create: (_) => PersonProvider()..getAllSa7aba(),
       child: Scaffold(
         appBar: AppBar(
           title: Center(
             child: CustomText(
-              text:"من الصحابه",
+              text: "من الصحابه",
               fontSize: 35,
             ),
           ),
@@ -24,40 +26,49 @@ class BrowsingScreen extends StatelessWidget {
         body: Consumer<PersonProvider>(
           builder: (context, personProvider, child) {
             return personProvider.isLoading
-                ? Center(child: CircularProgressIndicator())
+                ? Center(
+                    child: CircularProgressIndicator(),
+                  )
                 : Directionality(
-              textDirection: TextDirection.rtl,
-              child: ListView.builder(
-                itemCount: personProvider.personsList.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: screenWidth(context) * 0.05,
-                      vertical: screenHeight(context) * .01,
-                    ),
-                    child: Card(
-                      child: ListTile(
-                        title: Center(
-                          child: Text(
-                            personProvider.personsList[index].name,
+                    textDirection: TextDirection.rtl,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: screenWidth(context) * 0.05,
+                        vertical: screenHeight(context) * .01,
+                      ),
+                      child: CustomScrollView(
+                        slivers: [
+                          FilterCard(),
+                          SliverList(
+                            delegate: SliverChildBuilderDelegate(
+                                childCount: personProvider.personsList.length,
+                                (context, index) {
+                              return Card(
+                                child: ListTile(
+                                  title: Center(
+                                    child: Text(
+                                      personProvider.personsList[index].name,
+                                    ),
+                                  ),
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => DetailsScreen(
+                                          person:
+                                              personProvider.personsList[index],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              );
+                            }),
                           ),
-                        ),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => DetailsScreen(
-                                person: personProvider.personsList[index],
-                              ),
-                            ),
-                          );
-                        },
+                        ],
                       ),
                     ),
                   );
-                },
-              ),
-            );
           },
         ),
       ),
