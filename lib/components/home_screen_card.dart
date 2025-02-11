@@ -5,25 +5,20 @@ import 'package:qodwa/values/screen_dimensions.dart';
 class HomeScreenCard extends StatelessWidget {
   final String text;
   final double width;
+  final VoidCallback onTap;
 
   const HomeScreenCard({
     super.key,
     required this.text,
     required this.width,
+    required this.onTap
   });
 
   @override
   Widget build(BuildContext context) {
 
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => BrowsingScreen(),
-          ),
-        );
-      },
+      onTap: onTap,
       child: Container(
         height: screenHeight(context) * .15,
         width: width,

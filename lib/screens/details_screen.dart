@@ -8,7 +8,7 @@ class DetailsScreen extends StatelessWidget {
   const DetailsScreen({super.key, required this.person});
 
   final Person person;
-
+static String id = "Details Screen";
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -10,8 +10,9 @@ class Person {
   final String death;
   final String children;
   final String description;
+  final String gender;
 
-  Person( {
+  Person({
     required this.id,
     required this.name,
     required this.lineage,
@@ -19,6 +20,7 @@ class Person {
     required this.death,
     required this.children,
     required this.description,
+    required this.gender,
   });
 
   factory Person.fromJson(json) {
@@ -31,21 +33,22 @@ class Person {
       name: json['name'] ?? '',
       lineage: json['lineage'] ?? '',
       stories: stories,
-      death: json['death']?? '',
-      children: json['children']?? '',
+      death: json['death'] ?? '',
+      children: json['children'] ?? '',
       description: json['description'] ?? '',
+      gender: json['gender'] ?? '',
     );
   }
 
-  // Map<String, dynamic> toMap() {
-  //   return {
-  //     'id': id,
-  //     'name': name,
-  //     'lineage': lineage,
-  //     'stories': stories.map((story) => story.toMap()).toList(),
-  //     'death': death,
-  //     'children': children,
-  //     'description':description,
-  //   };
-  // }
+// Map<String, dynamic> toMap() {
+//   return {
+//     'id': id,
+//     'name': name,
+//     'lineage': lineage,
+//     'stories': stories.map((story) => story.toMap()).toList(),
+//     'death': death,
+//     'children': children,
+//     'description':description,
+//   };
+// }
 }
