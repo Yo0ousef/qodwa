@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:qodwa/classes/persons.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/filter_card.dart';
 import 'package:qodwa/screens/details_screen.dart';
@@ -8,17 +7,19 @@ import 'package:qodwa/values/screen_dimensions.dart';
 import 'package:qodwa/providers/person_provider.dart';
 
 class BrowsingScreen extends StatelessWidget {
-  const BrowsingScreen({super.key});
-
+  const BrowsingScreen({ required this.title, required this.requestFunction});
+static String id = "Browsing Screen";
+  final String title;
+  final PersonProvider requestFunction;
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => PersonProvider()..getAllSa7aba(),
+      create: (_) => requestFunction,
       child: Scaffold(
         appBar: AppBar(
           title: Center(
             child: CustomText(
-              text: "من الصحابه",
+              text: title,
               fontSize: 35,
             ),
           ),

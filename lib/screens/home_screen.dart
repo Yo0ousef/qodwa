@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_advanced_drawer/flutter_advanced_drawer.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/home_screen_card.dart';
+import 'package:qodwa/providers/person_provider.dart';
+import 'package:qodwa/screens/browsing_screen.dart';
 
 import 'package:qodwa/values/screen_dimensions.dart';
 
@@ -10,6 +12,7 @@ import '../components/drawer_content.dart';
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
 
+  static String id = "Home Screen";
   final _drawerController = AdvancedDrawerController();
 
   @override
@@ -91,10 +94,30 @@ class HomeScreen extends StatelessWidget {
                     HomeScreenCard(
                       text: 'صحابه',
                       width: screenWidth(context) * .4,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => BrowsingScreen(
+                              title: "من الصحابه",
+                              requestFunction: PersonProvider()..getAllSa7aba(),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                     HomeScreenCard(
                       text: 'تابعين',
                       width: screenWidth(context) * .4,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => BrowsingScreen(title: "من التابعين",
+                              requestFunction: PersonProvider()..getAllTab3een(),),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -104,6 +127,15 @@ class HomeScreen extends StatelessWidget {
                 HomeScreenCard(
                   text: 'شخصيات مؤثرة',
                   width: screenWidth(context) * .5,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BrowsingScreen(title: "شخصيات مؤثرة",
+                          requestFunction: PersonProvider()..getAllInfluencers(),),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -117,4 +149,3 @@ class HomeScreen extends StatelessWidget {
     _drawerController.showDrawer();
   }
 }
-

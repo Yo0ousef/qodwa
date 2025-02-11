@@ -3,7 +3,7 @@ import 'package:qodwa/components/custom_text.dart';
 
 class AboutUsScreen extends StatelessWidget {
   const AboutUsScreen({super.key});
-
+  static String id = "About Us Screen";
   @override
   Widget build(BuildContext context) {
     return Scaffold(
