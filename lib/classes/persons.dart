@@ -3,7 +3,7 @@ import 'package:qodwa/classes/stories.dart';
 ///TODO: add story of death
 
 class Person {
-  final int id;
+  final num id;
   final String name;
   final String lineage;
   final List<Story> stories;
