@@ -37,6 +37,7 @@ class DrawerContent extends StatelessWidget {
               ),
               title: CustomText(
                 text: 'الاعدادات',
+                fontSize: 20,
               ),
             ),
             ListTile(
@@ -64,6 +65,7 @@ class DrawerContent extends StatelessWidget {
               ),
               title: CustomText(
                 text: 'حول تطبيق قدوات',
+                fontSize: 20,
               ),
             ),
             Spacer(),

@@ -1,28 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:qodwa/values/constants.dart';
 
-class AppColors {
-  static const Color seedColor = Colors.red;
-}
+
 
 class AppTheme {
-  final _lightTheme = ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.seedColor,
-      brightness: Brightness.light,
-    ),
-  );
-  final _dartTheme = ThemeData(
-    scaffoldBackgroundColor: Colors.grey.shade500,
+  final kLightTheme = ThemeData(
+    primaryColor: kLightPrimaryColor,
+    secondaryHeaderColor: kLightSecondaryColor,
+    brightness: Brightness.light,
     appBarTheme: AppBarTheme(
-      backgroundColor: Colors.grey.shade800,
+      backgroundColor: kDarkSecondaryColor,
       titleTextStyle: TextStyle(
-        color: Colors.white,
+        color: kDarkPrimaryColor,
       ),
     ),
+  );
+  final kDarkTheme = ThemeData(
+    primaryColor: kDarkPrimaryColor,
+    secondaryHeaderColor: kDarkSecondaryColor,
     brightness: Brightness.dark,
+    textTheme: TextTheme(
+      bodyMedium: TextStyle(color: Color(0xff76ABAE)), // Changes medium text color
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: kDarkPrimaryColor,
+      titleTextStyle: TextStyle(
+        color: kDarkSecondaryColor,
+      ),
+    ),
   );
 
-  ThemeData get lightTheme => _lightTheme;
-
-  ThemeData get darkTheme => _dartTheme;
+  ThemeData get lightTheme => kLightTheme;
+  ThemeData get darkTheme => kDarkTheme;
 }

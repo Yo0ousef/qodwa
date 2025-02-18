@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/filter_card.dart';
 import 'package:qodwa/screens/details_screen.dart';
@@ -7,10 +8,13 @@ import 'package:qodwa/values/screen_dimensions.dart';
 import 'package:qodwa/providers/person_provider.dart';
 
 class BrowsingScreen extends StatelessWidget {
-  const BrowsingScreen({ required this.title, required this.requestFunction});
-static String id = "Browsing Screen";
+  const BrowsingScreen(
+      {super.key, required this.title, required this.requestFunction});
+
+  static String id = "Browsing Screen";
   final String title;
   final PersonProvider requestFunction;
+
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
@@ -26,50 +30,54 @@ static String id = "Browsing Screen";
         ),
         body: Consumer<PersonProvider>(
           builder: (context, personProvider, child) {
-            return personProvider.isLoading
+            return ThemeModeBackground(child:personProvider.isLoading
                 ? Center(
-                    child: CircularProgressIndicator(),
-                  )
+              child: CircularProgressIndicator(
+                color: Colors.white,
+              ),
+            )
                 : Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: screenWidth(context) * 0.05,
-                        vertical: screenHeight(context) * .01,
-                      ),
-                      child: CustomScrollView(
-                        slivers: [
-                          FilterCard(),
-                          SliverList(
-                            delegate: SliverChildBuilderDelegate(
-                                childCount: personProvider.personsList.length,
-                                (context, index) {
-                              return Card(
-                                child: ListTile(
-                                  title: Center(
-                                    child: Text(
-                                      personProvider.personsList[index].name,
+              textDirection: TextDirection.rtl,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth(context) * 0.05,
+                  vertical: screenHeight(context) * .01,
+                ),
+                child: CustomScrollView(
+                  slivers: [
+                    FilterCard(),
+                    SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        childCount: personProvider.personsList.length,
+                            (context, index) {
+                          return Card(
+                            child: ListTile(
+                              title: Center(
+                                child: Text(
+                                  personProvider.personsList[index].name,
+                                ),
+                              ),
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => DetailsScreen(
+                                      person: personProvider
+                                          .personsList[index],
                                     ),
                                   ),
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => DetailsScreen(
-                                          person:
-                                              personProvider.personsList[index],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              );
-                            }),
-                          ),
-                        ],
+                                );
+                              },
+                            ),
+                          );
+                        },
                       ),
                     ),
-                  );
+                  ],
+                ),
+              ),
+            ) );
+
           },
         ),
       ),

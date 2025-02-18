@@ -1,37 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_advanced_drawer/flutter_advanced_drawer.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/home_screen_card.dart';
 import 'package:qodwa/providers/person_provider.dart';
 import 'package:qodwa/screens/browsing_screen.dart';
-
 import 'package:qodwa/values/screen_dimensions.dart';
 
 import '../components/drawer_content.dart';
+import '../providers/theme_provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   HomeScreen({super.key});
 
   static String id = "Home Screen";
   final _drawerController = AdvancedDrawerController();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeModeProvider);
     return Directionality(
       textDirection: TextDirection.rtl,
       child: AdvancedDrawer(
-        backdrop: Container(
-          width: double.infinity,
-          height: double.infinity,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Colors.blueGrey,
-                Colors.blueGrey.withOpacity(0.2),
-              ],
-            ),
+        openRatio: .5,
+        backdrop: ThemeModeBackground(
+          child: SizedBox(
+            width: double.infinity,
+            height: double.infinity,
           ),
         ),
         controller: _drawerController,
@@ -77,73 +73,84 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           body: Center(
-            child: Column(
-              children: [
-                SizedBox(
-                  height: screenHeight(context) * .05,
-                ),
-                CustomText(
-                  text: 'قدوات',
-                  fontSize: screenWidth(context) * .15,
-                ),
-                SizedBox(
-                  height: screenHeight(context) * .15,
-                ),
-                Row(
-                  children: [
-                    HomeScreenCard(
-                      text: 'صحابه',
-                      width: screenWidth(context) * .4,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => BrowsingScreen(
-                              title: "من الصحابه",
-                              requestFunction: PersonProvider()..getAllSa7aba(),
+            child: ThemeModeBackground(
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: screenHeight(context) * .05,
+                  ),
+                  CustomText(
+                    text: 'قدوات',
+                    fontSize: screenWidth(context) * .15,
+                  ),
+                  SizedBox(
+                    height: screenHeight(context) * .15,
+                  ),
+                  Row(
+                    children: [
+                      HomeScreenCard(
+                        text: 'صحابه',
+                        width: screenWidth(context) * .4,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => BrowsingScreen(
+                                title: "من الصحابه",
+                                requestFunction: PersonProvider()
+                                  ..getAllSa7aba(),
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                    HomeScreenCard(
-                      text: 'تابعين',
-                      width: screenWidth(context) * .4,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => BrowsingScreen(title: "من التابعين",
-                              requestFunction: PersonProvider()..getAllTab3een(),),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: screenHeight(context) * .02,
-                ),
-                HomeScreenCard(
-                  text: 'شخصيات مؤثرة',
-                  width: screenWidth(context) * .5,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => BrowsingScreen(title: "شخصيات مؤثرة",
-                          requestFunction: PersonProvider()..getAllInfluencers(),),
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
-              ],
+                      HomeScreenCard(
+                        text: 'تابعين',
+                        width: screenWidth(context) * .4,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => BrowsingScreen(
+                                title: "من التابعين",
+                                requestFunction: PersonProvider()
+                                  ..getAllTab3een(),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: screenHeight(context) * .02,
+                  ),
+                  HomeScreenCard(
+                    text: 'شخصيات مؤثرة',
+                    width: screenWidth(context) * .5,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => BrowsingScreen(
+                            title: "شخصيات مؤثرة",
+                            requestFunction: PersonProvider()
+                              ..getAllInfluencers(),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
+
+
 
   void _handleMenuButton() {
     _drawerController.showDrawer();

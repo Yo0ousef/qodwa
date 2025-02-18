@@ -5,6 +5,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class PersonProvider with ChangeNotifier {
   List<Person> personsList = [];
 
+
+  /// TODO:use single list for each request
   // List<Person> sa7abasList = [];
   // List<Person> tab3eenList = [];
   // List<Person> influencersList = [];
