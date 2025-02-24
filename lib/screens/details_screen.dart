@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qodwa/classes/persons.dart';
+import 'package:qodwa/components/story_card.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/details_card.dart';
@@ -19,11 +20,11 @@ class DetailsScreen extends StatelessWidget {
           textDirection: TextDirection.rtl,
           child: Padding(
             padding: EdgeInsets.only(
-                // bottom: screenWidth(context) * 0.035,
-                top: screenHeight(context) * .005 ,
-                right: screenHeight(context) * .01,
-                left: screenHeight(context) * .01,),
-
+              // bottom: screenWidth(context) * 0.035,
+              top: screenHeight(context) * .005,
+              right: screenHeight(context) * .01,
+              left: screenHeight(context) * .01,
+            ),
             child: ListView(
               children: <Widget>[
                 DetailsCard(title: 'الإسم', details: person.name),
@@ -41,12 +42,10 @@ class DetailsScreen extends StatelessWidget {
                   fontSize: 30,
                 ),
                 SizedBox(height: screenHeight(context) * 0.02),
-                ...person.stories
-                    .map(
-                      (story) => DetailsCard(
-                          title: story.title, details: story.content),
-                    )
-                    .toList(),
+                ...person.stories.map(
+                  (story) => StoryCard(content: story.content, title: story.title),
+                  // DetailsCard(title: story.title, details: story.content),
+                ),
                 SizedBox(height: screenHeight(context) * 0.02),
                 CustomText(
                   text: "المصادر :",
