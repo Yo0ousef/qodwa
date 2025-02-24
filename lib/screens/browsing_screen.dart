@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qodwa/classes/persons.dart';
+import 'package:qodwa/components/browsing_screen_body.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/filter_card.dart';
@@ -60,7 +61,7 @@ class BrowsingScreen extends StatelessWidget {
                                   personProvider.isMaleSelected = false;
                                 },
                               ),
-                               personProvider.isMaleSelected ==true? BrowsingBody(list: malesList):BrowsingBody(list: femalesList),
+                               personProvider.isMaleSelected ==true? BrowsingScreenBody(list: malesList):BrowsingScreenBody(list: femalesList),
                             ],
                           ),
                         ),
@@ -72,46 +73,4 @@ class BrowsingScreen extends StatelessWidget {
   }
 }
 
-class BrowsingBody extends StatelessWidget {
-  const BrowsingBody({
-    super.key,
-    required this.list,
-  });
 
-  final List<Person> list;
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        childCount: list.length,
-        (context, index) {
-          return Card(
-            child: ListTile(
-              title: Center(
-                child: Text(
-                  list[index].nickname,
-                  // personProvider
-                  //     .personsList[index].nickname,
-                ),
-              ),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        DetailsScreen(
-                      person: list[index],
-                      // personProvider
-                      //     .personsList[index],
-                    ),
-                  ),
-                );
-              },
-            ),
-          );
-        },
-      ),
-    );
-  }
-}

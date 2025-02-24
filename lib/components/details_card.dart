@@ -21,7 +21,7 @@ class DetailsCard extends StatelessWidget {
           title: CustomText(text: title),
           children:  <Widget>[
             ListTile(
-              title: CustomText(text:details,fontSize: 20,),
+              title: CustomText(text:details),
             ),
           ],
         ),

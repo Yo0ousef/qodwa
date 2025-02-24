@@ -6,5 +6,5 @@ const kDarkPrimaryColor = Color(0xff27374D);
 const kDarkSecondaryColor = Color(0xff76ABAE);
 
 
-const kLightPrimaryColor = Color(0xffeeffee);
-const kLightSecondaryColor = Color(0xff8c8c8c);
+const kLightPrimaryColor = Color(0xff004225);
+const kLightSecondaryColor = Color(0xffF5F5DC);

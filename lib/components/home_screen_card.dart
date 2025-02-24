@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:qodwa/providers/theme_provider.dart';
 import 'package:qodwa/screens/browsing_screen.dart';
+import 'package:qodwa/values/constants.dart';
 import 'package:qodwa/values/screen_dimensions.dart';
 
-class HomeScreenCard extends StatelessWidget {
+class HomeScreenCard extends ConsumerWidget {
   final String text;
   final double width;
   final VoidCallback onTap;
-
   const HomeScreenCard({
     super.key,
     required this.text,
     required this.width,
-    required this.onTap
+    required this.onTap,
   });
 
   @override
-  Widget build(BuildContext context) {
-
+  Widget build(BuildContext context,WidgetRef ref) {
+    final themeMode = ref.watch(themeModeProvider);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -43,6 +45,7 @@ class HomeScreenCard extends StatelessWidget {
           child: Text(
             text,
             style: TextStyle(
+              color: themeMode == ThemeMode.light? kLightPrimaryColor:kDarkPrimaryColor,
               fontSize: screenWidth(context) * .075,
             ),
           ),

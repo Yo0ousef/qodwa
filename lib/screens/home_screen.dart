@@ -6,6 +6,7 @@ import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/home_screen_card.dart';
 import 'package:qodwa/providers/person_provider.dart';
 import 'package:qodwa/screens/browsing_screen.dart';
+import 'package:qodwa/values/constants.dart';
 import 'package:qodwa/values/screen_dimensions.dart';
 
 import '../components/drawer_content.dart';
