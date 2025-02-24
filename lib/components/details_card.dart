@@ -9,14 +9,22 @@ class DetailsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: ExpansionTile(
-        backgroundColor: Colors.black26,
-        title: CustomText(text: title),
-        children:  <Widget>[
-          ListTile(
-            title: CustomText(text:details),
-          ),
-        ],
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      elevation: 4,
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: ExpansionTile(
+          backgroundColor: Colors.black12,
+          title: CustomText(text: title),
+          children:  <Widget>[
+            ListTile(
+              title: CustomText(text:details,fontSize: 20,),
+            ),
+          ],
+        ),
       ),
     );
   }

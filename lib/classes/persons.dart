@@ -4,6 +4,7 @@ import 'package:qodwa/classes/stories.dart';
 
 class Person {
   final num id;
+  final String nickname;
   final String name;
   final String lineage;
   final List<Story> stories;
@@ -11,9 +12,11 @@ class Person {
   final String children;
   final String description;
   final String gender;
+  final String resources;
 
-  Person({
+  Person( {
     required this.id,
+    required this.nickname,
     required this.name,
     required this.lineage,
     required this.stories,
@@ -21,6 +24,7 @@ class Person {
     required this.children,
     required this.description,
     required this.gender,
+    required this.resources,
   });
 
   factory Person.fromJson(json) {
@@ -30,6 +34,7 @@ class Person {
 
     return Person(
       id: json['id'] ?? '',
+      nickname: json['nickname']??'',
       name: json['name'] ?? '',
       lineage: json['lineage'] ?? '',
       stories: stories,
@@ -37,18 +42,8 @@ class Person {
       children: json['children'] ?? '',
       description: json['description'] ?? '',
       gender: json['gender'] ?? '',
+      resources: json['resources'] ??'',
     );
   }
 
-// Map<String, dynamic> toMap() {
-//   return {
-//     'id': id,
-//     'name': name,
-//     'lineage': lineage,
-//     'stories': stories.map((story) => story.toMap()).toList(),
-//     'death': death,
-//     'children': children,
-//     'description':description,
-//   };
-// }
 }

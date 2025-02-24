@@ -19,8 +19,8 @@ final Widget child ;
             AppTheme().kDarkTheme.primaryColor,
             AppTheme().kDarkTheme.secondaryHeaderColor,
           ] :[
-            AppTheme().kLightTheme.secondaryHeaderColor,
-            AppTheme().kLightTheme.primaryColor,
+            AppTheme().kDarkTheme.secondaryHeaderColor,
+            AppTheme().kDarkTheme.primaryColor,
           ],
         ),
       ),
