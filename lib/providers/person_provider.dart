@@ -2,15 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:qodwa/classes/persons.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+
+
 class PersonProvider with ChangeNotifier {
+  // var isMaleSelectedProvider = StateProvider<bool>((ref) => true);
   List<Person> personsList = [];
-
-
   /// TODO:use single list for each request
   // List<Person> sa7abasList = [];
   // List<Person> tab3eenList = [];
   // List<Person> influencersList = [];
   bool isLoading = true;
+  bool _isMaleSelected = true;
+  bool get isMaleSelected => _isMaleSelected;
+
+  set isMaleSelected(bool value) {
+    if (_isMaleSelected != value) {
+      _isMaleSelected = value;
+      notifyListeners(); // Notifies listeners about the change
+    }
+  }
 
   CollectionReference sa7aba = FirebaseFirestore.instance.collection('sa7aba');
   CollectionReference tab3een =
@@ -34,6 +44,9 @@ class PersonProvider with ChangeNotifier {
       print("Error retrieving all Sa7aba: $e");
     }
     return [];
+  }
+  void filterSa7aba (String gender){
+    personsList = personsList.where((person) => person.gender == gender).toList();
   }
 
   Future<List<Person>> getAllTab3een() async {
@@ -72,3 +85,4 @@ class PersonProvider with ChangeNotifier {
     return [];
   }
 }
+

@@ -9,7 +9,8 @@ class DetailsScreen extends StatelessWidget {
   const DetailsScreen({super.key, required this.person});
 
   final Person person;
-static String id = "Details Screen";
+  static String id = "Details Screen";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,33 +18,41 @@ static String id = "Details Screen";
         child: Directionality(
           textDirection: TextDirection.rtl,
           child: Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: screenWidth(context) * 0.05,
-                vertical: screenHeight(context) * .01),
+            padding: EdgeInsets.only(
+                // bottom: screenWidth(context) * 0.035,
+                top: screenHeight(context) * .005 ,
+                right: screenHeight(context) * .01,
+                left: screenHeight(context) * .01,),
+
             child: ListView(
               children: <Widget>[
-                DetailsCard(title: 'اسمه', details: person.name),
+                DetailsCard(title: 'الإسم', details: person.name),
                 if (person.lineage != '')
-                  DetailsCard(title: 'نسبه', details: person.lineage),
+                  DetailsCard(title: 'النسب', details: person.lineage),
                 if (person.description != '')
-                  DetailsCard(title: 'صفته', details: person.description),
+                  DetailsCard(title: 'الصفه', details: person.description),
                 if (person.children != '')
-                  DetailsCard(title: 'أبنائه', details: person.children),
+                  DetailsCard(title: 'الأبناء', details: person.children),
                 if (person.death != '')
-                  DetailsCard(title: 'ذكر وفاته', details: person.death),
+                  DetailsCard(title: 'ذكر الوفاة', details: person.death),
                 SizedBox(height: screenHeight(context) * 0.04),
                 CustomText(
-                  text: "قصص عنه:",
+                  text: "قصص و عبر:",
                   fontSize: 30,
                 ),
                 SizedBox(height: screenHeight(context) * 0.02),
                 ...person.stories
                     .map(
-                      (story) =>
-                          DetailsCard(title: story.title, details: story.content),
+                      (story) => DetailsCard(
+                          title: story.title, details: story.content),
                     )
                     .toList(),
                 SizedBox(height: screenHeight(context) * 0.02),
+                CustomText(
+                  text: "المصادر :",
+                  fontSize: 30,
+                ),
+                DetailsCard(title: 'المصادر', details: person.resources),
               ],
             ),
           ),
@@ -51,7 +60,7 @@ static String id = "Details Screen";
       ),
       appBar: AppBar(
         title: Center(
-          child: CustomText(text: person.name),
+          child: CustomText(text: person.nickname),
         ),
       ),
     );
