@@ -9,9 +9,9 @@ class AppTheme {
     secondaryHeaderColor: kLightSecondaryColor,
     brightness: Brightness.light,
     appBarTheme: AppBarTheme(
-      backgroundColor: kDarkSecondaryColor,
+      backgroundColor: kLightSecondaryColor,
       titleTextStyle: TextStyle(
-        color: kDarkPrimaryColor,
+        color: kLightPrimaryColor,
       ),
     ),
   );

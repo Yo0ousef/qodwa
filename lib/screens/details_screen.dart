@@ -59,7 +59,8 @@ class DetailsScreen extends StatelessWidget {
       ),
       appBar: AppBar(
         title: Center(
-          child: CustomText(text: person.nickname),
+          child: CustomText(text: person.nickname,
+          ),
         ),
       ),
     );

@@ -27,7 +27,7 @@ class DrawerContent extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
               ),
-              child: const FlutterLogo(),
+              child: Image.asset('assets/images/logo.png'),
             ),
             ThemeSwitch(),
             ListTile(
