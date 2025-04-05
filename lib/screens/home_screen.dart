@@ -85,7 +85,7 @@ class HomeScreen extends ConsumerWidget {
                     fontSize: screenWidth(context) * .15,
                   ),
                   SizedBox(
-                    height: screenHeight(context) * .25git,
+                    height: screenHeight(context) * .25,
                   ),
                   Row(
                     children: [
