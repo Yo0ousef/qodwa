@@ -85,19 +85,19 @@ class HomeScreen extends ConsumerWidget {
                     fontSize: screenWidth(context) * .15,
                   ),
                   SizedBox(
-                    height: screenHeight(context) * .15,
+                    height: screenHeight(context) * .25git,
                   ),
                   Row(
                     children: [
                       HomeScreenCard(
-                        text: 'صحابه',
+                        text: 'صحابة',
                         width: screenWidth(context) * .4,
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => BrowsingScreen(
-                                title: "من الصحابه",
+                                title: "من الصحابة",
                                 requestFunction: PersonProvider()
                                   ..getAllSa7aba(),
                               ),
@@ -126,22 +126,22 @@ class HomeScreen extends ConsumerWidget {
                   SizedBox(
                     height: screenHeight(context) * .02,
                   ),
-                  HomeScreenCard(
-                    text: 'شخصيات مؤثرة',
-                    width: screenWidth(context) * .5,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => BrowsingScreen(
-                            title: "شخصيات مؤثرة",
-                            requestFunction: PersonProvider()
-                              ..getAllInfluencers(),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                  // HomeScreenCard(
+                  //   text: 'شخصيات مؤثرة',
+                  //   width: screenWidth(context) * .5,
+                  //   onTap: () {
+                  //     Navigator.push(
+                  //       context,
+                  //       MaterialPageRoute(
+                  //         builder: (context) => BrowsingScreen(
+                  //           title: "شخصيات مؤثرة",
+                  //           requestFunction: PersonProvider()
+                  //             ..getAllInfluencers(),
+                  //         ),
+                  //       ),
+                  //     );
+                  //   },
+                  // ),
                 ],
               ),
             ),
