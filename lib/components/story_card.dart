@@ -45,6 +45,7 @@ final String content;
           // For text inside curly braces, color the inner text red.
           spans.add(const TextSpan(
             text: '{',
+            style: TextStyle(color: Colors.black),
             // style: TextStyle(color: Colors.black),
           ));
           spans.add(TextSpan(
