@@ -22,7 +22,7 @@ class CustomText extends ConsumerWidget {
     return Text(
       text,
       style: TextStyle(
-        color:  themeMode ==ThemeMode.light?kLightPrimaryColor:kDarkPrimaryColor,
+        color: color!=null?color: themeMode ==ThemeMode.light?kLightPrimaryColor:kDarkSecondaryColor,
         fontWeight: fontWeight,
         fontSize: fontSize,
       ),

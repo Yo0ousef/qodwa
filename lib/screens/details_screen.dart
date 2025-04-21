@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qodwa/classes/persons.dart';
+import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/story_card.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
@@ -31,13 +32,13 @@ class DetailsScreen extends StatelessWidget {
                 if (person.lineage != '')
                   DetailsCard(title: 'النسب', details: person.lineage),
                 if (person.description != '')
-                  DetailsCard(title: 'الصفه', details: person.description),
+                  DetailsCard(title: 'الصفة', details: person.description),
                 if (person.children != '')
                   DetailsCard(title: 'الأبناء', details: person.children),
                 if (person.death != '')
                   DetailsCard(title: 'ذكر الوفاة', details: person.death),
                 SizedBox(height: screenHeight(context) * 0.04),
-                CustomText(
+                HeadersCustomText(
                   text: "قصص و عبر:",
                   fontSize: 30,
                 ),
@@ -59,7 +60,7 @@ class DetailsScreen extends StatelessWidget {
       ),
       appBar: AppBar(
         title: Center(
-          child: CustomText(text: person.nickname,
+          child: HeadersCustomText(text: person.nickname,
           ),
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qodwa/classes/persons.dart';
 import 'package:qodwa/components/browsing_screen_body.dart';
+import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/filter_card.dart';
@@ -24,7 +25,7 @@ class BrowsingScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Center(
-            child: CustomText(
+            child: HeadersCustomText(
               text: title,
               fontSize: 35,
             ),
