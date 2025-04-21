@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/providers/theme_provider.dart';
 
 class ThemeSwitch extends ConsumerWidget {
@@ -11,7 +12,7 @@ class ThemeSwitch extends ConsumerWidget {
     return ListTile(
       leading: Icon(
           themeMode == ThemeMode.dark ? Icons.dark_mode : Icons.light_mode),
-      title: Text('الوضع الليلي'),
+      title: HeadersCustomText(text: 'الوضع الليلي' ,fontSize: 20),
       trailing: Switch(
         value: themeMode == ThemeMode.dark,
         onChanged: (value) {

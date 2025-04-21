@@ -27,7 +27,7 @@ class BrowsingScreenBody extends ConsumerWidget {
                 child: Text(
                   list[index].nickname,
                   style: TextStyle(
-                    color: themeMode == ThemeMode.light?kLightPrimaryColor:kDarkPrimaryColor,
+                    color: themeMode == ThemeMode.light?kLightPrimaryColor:kDarkSecondaryColor,
                   ),
                   // personProvider
                   //     .personsList[index].nickname,

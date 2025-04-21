@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_advanced_drawer/flutter_advanced_drawer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/home_screen_card.dart';
@@ -24,7 +25,7 @@ class HomeScreen extends ConsumerWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: AdvancedDrawer(
-        openRatio: .5,
+        openRatio: .7,
         backdrop: ThemeModeBackground(
           child: SizedBox(
             width: double.infinity,
@@ -62,7 +63,7 @@ class HomeScreen extends ConsumerWidget {
                 builder: (_, value, __) {
                   return AnimatedSwitcher(
                     duration: Duration(
-                      milliseconds: 300,
+                      milliseconds: 100,
                     ),
                     child: Icon(
                       value.visible ? Icons.clear : Icons.menu,
@@ -80,7 +81,7 @@ class HomeScreen extends ConsumerWidget {
                   SizedBox(
                     height: screenHeight(context) * .05,
                   ),
-                  CustomText(
+                  HeadersCustomText(
                     text: 'قدوات',
                     fontSize: screenWidth(context) * .15,
                   ),

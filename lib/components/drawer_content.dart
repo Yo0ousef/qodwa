@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_switch.dart';
 import '../screens/about_us_screen.dart';
 import 'custom_text.dart';
@@ -35,7 +36,7 @@ class DrawerContent extends StatelessWidget {
               leading: Icon(
                 Icons.settings,
               ),
-              title: CustomText(
+              title: HeadersCustomText(
                 text: 'الاعدادات',
                 fontSize: 20,
               ),
@@ -63,7 +64,7 @@ class DrawerContent extends StatelessWidget {
               leading: Icon(
                 Icons.question_mark_rounded,
               ),
-              title: CustomText(
+              title: HeadersCustomText(
                 text: 'حول تطبيق قدوات',
                 fontSize: 20,
               ),

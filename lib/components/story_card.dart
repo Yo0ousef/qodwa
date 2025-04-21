@@ -43,9 +43,9 @@ final String content;
           ));
         } else if (match.group(2) != null) {
           // For text inside curly braces, color the inner text red.
-          spans.add(const TextSpan(
+          spans.add(TextSpan(
             text: '{',
-            style: TextStyle(color: Colors.black),
+            style: themeMode == ThemeMode.dark? TextStyle(color: Colors.white):TextStyle(color: Colors.black),
             // style: TextStyle(color: Colors.black),
           ));
           spans.add(TextSpan(
@@ -88,7 +88,7 @@ final String content;
               title: RichText(
                 text: TextSpan(
                   children: parseContent(content),
-                  style: const TextStyle(fontSize: 16),
+                  style: const TextStyle(fontSize: 24),
                 ),
               ),
             ),

@@ -23,7 +23,7 @@ class AppTheme {
       bodyMedium: TextStyle(color: Color(0xff76ABAE)), // Changes medium text color
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: kDarkPrimaryColor,
+      backgroundColor: kDarkSecondaryColor,
       titleTextStyle: TextStyle(
         color: kDarkSecondaryColor,
       ),

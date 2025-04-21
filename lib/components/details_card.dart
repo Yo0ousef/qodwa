@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qodwa/components/custom_text.dart';
+import 'package:qodwa/components/details_custom_text.dart';
 
 class DetailsCard extends StatelessWidget {
   final String title;
@@ -21,7 +22,7 @@ class DetailsCard extends StatelessWidget {
           title: CustomText(text: title),
           children:  <Widget>[
             ListTile(
-              title: CustomText(text:details),
+              title: DetailsCustomText(text:details,fontSize: 24,fontWeight: FontWeight.normal,),
             ),
           ],
         ),

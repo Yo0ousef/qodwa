@@ -16,8 +16,9 @@ final Widget child ;
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: themeMode ==ThemeMode.dark ?  [
-            AppTheme().kDarkTheme.primaryColor,
+
             AppTheme().kDarkTheme.secondaryHeaderColor,
+            AppTheme().kDarkTheme.primaryColor,
           ] :[
             AppTheme().kLightTheme.secondaryHeaderColor,
             AppTheme().kLightTheme.primaryColor,
