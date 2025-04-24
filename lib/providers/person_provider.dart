@@ -22,11 +22,13 @@ class PersonProvider with ChangeNotifier {
     }
   }
 
-  CollectionReference sa7aba = FirebaseFirestore.instance.collection('sa7aba');
-  CollectionReference tab3een =
-      FirebaseFirestore.instance.collection('tab3een');
-  CollectionReference influencers =
-      FirebaseFirestore.instance.collection('influencers');
+  // CollectionReference sa7aba = FirebaseFirestore.instance.collection('sa7aba');
+  Query<Map<String, dynamic>> sa7aba = FirebaseFirestore.instance.collection('sa7aba').orderBy('id');
+  // CollectionReference tab3een =FirebaseFirestore.instance.collection('tab3een');
+  Query<Map<String, dynamic>> tab3een = FirebaseFirestore.instance.collection('tab3een').orderBy('id');
+  // CollectionReference influencers = FirebaseFirestore.instance.collection('influencers');
+  Query<Map<String, dynamic>> influencers = FirebaseFirestore.instance.collection('influencers').orderBy('id');
+
 
   Future<List<Person>> getAllSa7aba() async {
     try {
