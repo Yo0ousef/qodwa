@@ -28,7 +28,7 @@ class DetailsScreen extends StatelessWidget {
             ),
             child: ListView(
               children: <Widget>[
-                DetailsCard(title: 'الإسم', details: person.name),
+                DetailsCard(title: 'الاسم', details: person.name),
                 if (person.lineage != '')
                   DetailsCard(title: 'النسب', details: person.lineage),
                 if (person.description != '')

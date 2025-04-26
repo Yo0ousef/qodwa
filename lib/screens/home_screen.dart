@@ -25,7 +25,6 @@ class HomeScreen extends ConsumerWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: AdvancedDrawer(
-        openRatio: .7,
         backdrop: ThemeModeBackground(
           child: SizedBox(
             width: double.infinity,
