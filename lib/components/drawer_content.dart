@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+// import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_switch.dart';
@@ -47,7 +47,7 @@ class DrawerContent extends StatelessWidget {
                   context,
                   PageRouteBuilder(
                     pageBuilder: (context, animation, secondaryAnimation) =>
-                    const AboutUsScreen(),
+                        const AboutUsScreen(),
                     transitionDuration: Duration(
                       milliseconds: 350,
                     ),

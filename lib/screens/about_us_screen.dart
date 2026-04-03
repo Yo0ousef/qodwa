@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
-import 'package:qodwa/values/constants.dart';
 
 class AboutUsScreen extends StatelessWidget {
   const AboutUsScreen({super.key});
@@ -11,8 +10,9 @@ class AboutUsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Center(
-          child: CustomText(text: 'About us',
-            ),
+          child: CustomText(
+            text: 'About us',
+          ),
         ),
       ),
       body: ThemeModeBackground(
@@ -21,7 +21,9 @@ class AboutUsScreen extends StatelessWidget {
           child: ListView(
             children: [
               ExpansionTile(
-                title: CustomText(text: 'Who is Qodwa',),
+                title: CustomText(
+                  text: 'Who is Qodwa',
+                ),
                 children: [
                   ListTile(
                     title: CustomText(
