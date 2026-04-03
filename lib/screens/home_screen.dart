@@ -3,15 +3,16 @@ import 'package:flutter_advanced_drawer/flutter_advanced_drawer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
-import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/components/home_screen_card.dart';
-import 'package:qodwa/providers/person_provider.dart';
+import 'package:qodwa/providers/sa7aba_provider.dart';
+import 'package:qodwa/providers/sa7abiat_provider.dart';
+import 'package:qodwa/providers/tab3een_provider.dart';
+import 'package:qodwa/providers/tabe3at_provider.dart';
 import 'package:qodwa/screens/browsing_screen.dart';
-import 'package:qodwa/values/constants.dart';
 import 'package:qodwa/values/screen_dimensions.dart';
 
 import '../components/drawer_content.dart';
-import '../providers/theme_provider.dart';
+// import '../providers/theme_provider.dart';
 
 class HomeScreen extends ConsumerWidget {
   HomeScreen({super.key});
@@ -21,7 +22,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(themeModeProvider);
+    // final themeMode = ref.watch(themeModeProvider);
     return Directionality(
       textDirection: TextDirection.rtl,
       child: AdvancedDrawer(
@@ -98,8 +99,8 @@ class HomeScreen extends ConsumerWidget {
                             MaterialPageRoute(
                               builder: (context) => BrowsingScreen(
                                 title: "من الصحابة",
-                                requestFunction: PersonProvider()
-                                  ..getAllSa7aba(),
+                                malesProvider: Sa7abaProvider(),
+                                femalesProvider: Sa7abiatProvider(),
                               ),
                             ),
                           );
@@ -114,8 +115,8 @@ class HomeScreen extends ConsumerWidget {
                             MaterialPageRoute(
                               builder: (context) => BrowsingScreen(
                                 title: "من التابعين",
-                                requestFunction: PersonProvider()
-                                  ..getAllTab3een(),
+                                malesProvider: Tab3eenProvider(),
+                                femalesProvider: Tabe3atProvider(),
                               ),
                             ),
                           );
@@ -150,8 +151,6 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
-
-
 
   void _handleMenuButton() {
     _drawerController.showDrawer();
