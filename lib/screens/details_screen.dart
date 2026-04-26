@@ -45,8 +45,8 @@ class DetailsScreen extends StatelessWidget {
                 ...person.stories.entries
                     .map(
                       (entry) => StoryCard(
-                        content: entry.value,
-                        title: entry.key,
+                        content: entry.value['content']?.toString() ?? '',
+                        title: entry.value['title']?.toString() ?? '',
                       ),
                     )
                     .toList(),
@@ -59,8 +59,8 @@ class DetailsScreen extends StatelessWidget {
                 ...person.resources.entries
                     .map(
                       (entry) => StoryCard(
-                        content: entry.value,
-                        title: entry.key,
+                        content: entry.value['content']?.toString() ?? '',
+                        title: entry.value['title']?.toString() ?? '',
                       ),
                     )
                     .toList(),

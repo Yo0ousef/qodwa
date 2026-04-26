@@ -30,8 +30,8 @@ class Person {
       looks: json['looks'] ?? '',
       sons: json['sons'] ?? '',
       death: json['death'] ?? '',
-      stories: json['stories'] ?? '',
-      resources: json['resources'] ?? '',
+      stories: json['stories'] != null && json['stories'] is Map ? Map<String, dynamic>.from(json['stories']) : <String, dynamic>{},
+      resources: json['resources'] != null && json['resources'] is Map ? Map<String, dynamic>.from(json['resources']) : <String, dynamic>{},
     );
   }
 }
