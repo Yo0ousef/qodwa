@@ -7,10 +7,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SupabaseService.initialize();
   runApp(
-    MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: ProviderScope(
-        child: App(),
+    ProviderScope(
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: App(),
       ),
     ),
   );
