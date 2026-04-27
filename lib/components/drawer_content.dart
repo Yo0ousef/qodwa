@@ -32,16 +32,6 @@ class DrawerContent extends StatelessWidget {
             ),
             ThemeSwitch(),
             ListTile(
-              onTap: () {},
-              leading: Icon(
-                Icons.settings,
-              ),
-              title: HeadersCustomText(
-                text: 'الاعدادات',
-                fontSize: 20,
-              ),
-            ),
-            ListTile(
               onTap: () {
                 Navigator.push(
                   context,
@@ -179,15 +169,27 @@ class DrawerContent extends StatelessWidget {
               ),
             ),
             Spacer(),
-            DefaultTextStyle(
-              style: TextStyle(
-                fontSize: 14,
-              ),
+            GestureDetector(
+              onTap: () async {
+                final Uri privacyUrl = Uri.parse(
+                    'https://yo0ousef.github.io/qodwa-privacy-policy/');
+                if (await canLaunchUrl(privacyUrl)) {
+                  await launchUrl(privacyUrl,
+                      mode: LaunchMode.externalApplication);
+                } else {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                          content: Text('لا يمكن فتح سياسة الخصوصية')),
+                    );
+                  }
+                }
+              },
               child: Container(
-                margin: EdgeInsets.symmetric(
-                  vertical: 16,
-                ),
+                margin: const EdgeInsets.symmetric(vertical: 16),
                 child: CustomText(
+                  color: Colors.white,
+                  fontSize: 18,
                   text: 'سياسة الخصوصية',
                 ),
               ),
