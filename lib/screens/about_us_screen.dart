@@ -11,7 +11,7 @@ class AboutUsScreen extends StatelessWidget {
       appBar: AppBar(
         title: Center(
           child: CustomText(
-            text: 'About us',
+            text: 'عن التطبيق',
           ),
         ),
       ),
@@ -20,20 +20,129 @@ class AboutUsScreen extends StatelessWidget {
           textDirection: TextDirection.rtl,
           child: ListView(
             children: [
-              ExpansionTile(
-                title: CustomText(
-                  text: 'Who is Qodwa',
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 10,
+                  left: 16,
+                  right: 16,
                 ),
-                children: [
-                  ListTile(
-                    title: CustomText(
-                      text:
-                          'Qodwa is an application that focuses on people who had infeluance on humanity from muslims so each muslim can do like they did and make them a idol for himself.',
-                      fontSize: 20,
-                      fontWeight: FontWeight.normal,
+                child: ExpansionTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      12,
                     ),
-                  )
-                ],
+                    side: BorderSide(
+                      color: Colors.grey[400]!,
+                    ),
+                  ),
+                  backgroundColor: Colors.grey[200],
+                  title: CustomText(
+                    text: 'رؤية تطبيق قدوة',
+                  ),
+                  children: [
+                    ListTile(
+                      title: CustomText(
+                        text:
+                            'يسعى تطبيق "قدوة" إلى إحياء سير أعلام الأمة الإسلامية وتقديمها للأجيال الجديدة بصورة عصرية وميسرة. نحن نؤمن بأن في قصص الصحابة، والتابعين، والعلماء، والقادة كنوزاً من الحكمة تستحق أن تكون نبراساً لنا في حياتنا اليومية.من خلال هذا التطبيق، يمكن للمستخدمين استكشاف قصص هؤلاء العظماء، والتعلم من مواقفهم الملهمة، والاقتداء بأخلاقهم الرفيعة ليكونوا جزءًا من هذا الإرث العظيم.',
+                        fontSize: 15,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 10,
+                  left: 16,
+                  right: 16,
+                ),
+                child: ExpansionTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      12,
+                    ),
+                    side: BorderSide(
+                      color: Colors.grey[400]!,
+                    ),
+                  ),
+                  backgroundColor: Colors.grey[200],
+                  title: CustomText(
+                    text: 'ماذا يقدم لك التطبيق؟',
+                  ),
+                  children: [
+                    ListTile(
+                      title: CustomText(
+                        text:
+                            'يوفر لك "قدوة" موسوعة شاملة وسهلة التصفح تمكنك من الوصول إلى أدق التفاصيل حول الشخصيات الإسلامية المؤثرة، مع التركيز على المآثر والإنجازات والدروس المستفادة من كل شخصية، ليكون رفيقك في رحلة البحث عن القدوة الصالحة.',
+                        fontSize: 15,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 10,
+                  left: 16,
+                  right: 16,
+                ),
+                child: ExpansionTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      12,
+                    ),
+                    side: BorderSide(
+                      color: Colors.grey[400]!,
+                    ),
+                  ),
+                  backgroundColor: Colors.grey[200],
+                  title: CustomText(
+                    text: 'التزامنا بالخصوصية',
+                  ),
+                  children: [
+                    ListTile(
+                      title: CustomText(
+                        text:
+                            'نحن نضع خصوصيتك في مقدمة أولوياتنا؛ لذا فإن تطبيق "قدوة" لا يقوم بجمع أي بيانات شخصية عن المستخدمين، ولا يتطلب أي صلاحيات وصول غير ضرورية، مما يضمن لك تجربة تصفح آمنة ومطمئنة تماماً.',
+                        fontSize: 15,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 10,
+                  left: 16,
+                  right: 16,
+                ),
+                child: ExpansionTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      12,
+                    ),
+                    side: BorderSide(
+                      color: Colors.grey[400]!,
+                    ),
+                  ),
+                  backgroundColor: Colors.grey[200],
+                  title: CustomText(
+                    text: 'مبادرة مجانية بالكامل',
+                  ),
+                  children: [
+                    ListTile(
+                      title: CustomText(
+                        text:
+                            'تطبيق "قدوة" هو مشروع غير ربحي، متاح بشكل مجاني تماماً للجميع. لا يحتوي التطبيق على أي إعلانات مزعجة أو مشتريات داخلية، فهدفنا الأول والأخير هو نشر العلم النافع وتسهيل الوصول إليه دون أي عوائق مادية.',
+                        fontSize: 15,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    )
+                  ],
+                ),
               ),
             ],
           ),

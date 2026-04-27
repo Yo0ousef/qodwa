@@ -1,11 +1,9 @@
-// import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_switch.dart';
 import '../screens/about_us_screen.dart';
 import 'custom_text.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter/services.dart';
 
 class DrawerContent extends StatelessWidget {
   const DrawerContent({
@@ -67,7 +65,7 @@ class DrawerContent extends StatelessWidget {
                 Icons.question_mark_rounded,
               ),
               title: HeadersCustomText(
-                text: 'حول تطبيق قدوات',
+                text: 'حول تطبيق قدوة',
                 fontSize: 20,
               ),
             ),
