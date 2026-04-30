@@ -42,22 +42,21 @@ class _VideosScreenState extends State<VideosScreen> {
             right: screenHeight(context) * .01,
             left: screenHeight(context) * .01,
           ),
-          child: ListView(
-            children: [
-              ...widget.person.videos.entries
-                  .map(
-                    (entry) => VideoCard(
-                      title: entry.value['title']?.toString() ?? '',
-                      link: entry.value['link']?.toString() ??
-                          entry.value['content']?.toString() ??
-                          '',
-                    ),
-                  )
-                  .toList(),
-            ],
+          child: ListView.builder(
+            itemCount: widget.person.videos.length,
+            itemBuilder: (context, index) {
+              final entry = widget.person.videos.entries.elementAt(index);
+              return VideoCard(
+                title: entry.value['title']?.toString() ?? '',
+                link: entry.value['link']?.toString() ??
+                    entry.value['content']?.toString() ??
+                    '',
+              );
+            },
           ),
         ),
       ),
+
     );
   }
 }

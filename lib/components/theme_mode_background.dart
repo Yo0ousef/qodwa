@@ -15,18 +15,19 @@ final Widget child ;
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: themeMode ==ThemeMode.dark ?  [
-
-            AppTheme().kDarkTheme.secondaryHeaderColor,
-            AppTheme().kDarkTheme.primaryColor,
-          ] :[
-            AppTheme().kLightTheme.secondaryHeaderColor,
-            AppTheme().kLightTheme.primaryColor,
-          ],
+          colors: themeMode == ThemeMode.dark
+              ? [
+                  AppTheme.darkTheme.secondaryHeaderColor,
+                  AppTheme.darkTheme.primaryColor,
+                ]
+              : [
+                  AppTheme.lightTheme.secondaryHeaderColor,
+                  AppTheme.lightTheme.primaryColor,
+                ],
         ),
       ),
       child: child,
-
     );
+
   }
 }

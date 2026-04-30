@@ -4,32 +4,32 @@ import 'package:qodwa/values/constants.dart';
 
 
 class AppTheme {
-  final kLightTheme = ThemeData(
+  // Static constants to avoid redundant instantiation
+  static final ThemeData lightTheme = ThemeData(
     primaryColor: kLightPrimaryColor,
     secondaryHeaderColor: kLightSecondaryColor,
     brightness: Brightness.light,
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       backgroundColor: kLightSecondaryColor,
       titleTextStyle: TextStyle(
         color: kLightPrimaryColor,
       ),
     ),
   );
-  final kDarkTheme = ThemeData(
+
+  static final ThemeData darkTheme = ThemeData(
     primaryColor: kDarkPrimaryColor,
     secondaryHeaderColor: kDarkSecondaryColor,
     brightness: Brightness.dark,
-    textTheme: TextTheme(
-      bodyMedium: TextStyle(color: Color(0xff76ABAE)), // Changes medium text color
+    textTheme: const TextTheme(
+      bodyMedium: TextStyle(color: Color(0xff76ABAE)),
     ),
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       backgroundColor: kDarkSecondaryColor,
       titleTextStyle: TextStyle(
         color: kDarkSecondaryColor,
       ),
     ),
   );
-
-  ThemeData get lightTheme => kLightTheme;
-  ThemeData get darkTheme => kDarkTheme;
 }
+

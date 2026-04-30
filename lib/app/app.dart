@@ -9,14 +9,14 @@ class App extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context , WidgetRef ref) {
-    final theme = AppTheme();
     final themeMode = ref.watch(themeModeProvider);
     return  MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: theme.lightTheme,
-      darkTheme: theme.darkTheme,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
       home: HomeScreen(),
     );
   }
+
 }
