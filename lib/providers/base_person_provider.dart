@@ -16,6 +16,7 @@ abstract class BasePersonProvider with ChangeNotifier {
 
   /// Fetches from the network only if not already fetched.
   Future<void> fetchIfNeeded() async {
+    print('🔄 [${runtimeType}] fetchIfNeeded called (hasFetched: $_hasFetched, isLoading: $_isLoading)');
     if (_hasFetched || _isLoading) return;
     await fetchAll();
   }
@@ -28,12 +29,14 @@ abstract class BasePersonProvider with ChangeNotifier {
     _isLoading = true;
     notifyListeners();
     try {
+      print('📡 [${runtimeType}] Starting fetch from Supabase...');
       _persons = await fetcher();
       _hasFetched = true;
+      print('✅ [${runtimeType}] Fetch completed: ${_persons.length} items found.');
     } catch (e, stack) {
       // 🚨 Detailed logging: crucial for finding the exact row or type error
-      debugPrint('🚨 [${runtimeType}] Error during fetch: $e');
-      debugPrint('Stacktrace: $stack');
+      print('🚨 [${runtimeType}] Error during fetch: $e');
+      print('Stacktrace: $stack');
       _persons = [];
     } finally {
       _isLoading = false;

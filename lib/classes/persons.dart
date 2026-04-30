@@ -8,18 +8,19 @@ class Person {
   final String death;
   final Map<String, dynamic> stories;
   final Map<String, dynamic> resources;
+  final Map<String, dynamic> videos;
 
-  Person({
-    required this.id,
-    required this.nickname,
-    required this.name,
-    required this.lineage,
-    required this.looks,
-    required this.sons,
-    required this.death,
-    required this.stories,
-    required this.resources,
-  });
+  Person(
+      {required this.id,
+      required this.nickname,
+      required this.name,
+      required this.lineage,
+      required this.looks,
+      required this.sons,
+      required this.death,
+      required this.stories,
+      required this.resources,
+      required this.videos});
 
   factory Person.fromJson(Map<String, dynamic> json) {
     return Person(
@@ -30,8 +31,15 @@ class Person {
       looks: json['looks'] ?? '',
       sons: json['sons'] ?? '',
       death: json['death'] ?? '',
-      stories: json['stories'] != null && json['stories'] is Map ? Map<String, dynamic>.from(json['stories']) : <String, dynamic>{},
-      resources: json['resources'] != null && json['resources'] is Map ? Map<String, dynamic>.from(json['resources']) : <String, dynamic>{},
+      stories: json['stories'] != null && json['stories'] is Map
+          ? Map<String, dynamic>.from(json['stories'])
+          : <String, dynamic>{},
+      resources: json['resources'] != null && json['resources'] is Map
+          ? Map<String, dynamic>.from(json['resources'])
+          : <String, dynamic>{},
+      videos: json['videos'] != null && json['videos'] is Map
+          ? Map<String, dynamic>.from(json['videos'])
+          : <String, dynamic>{},
     );
   }
 }
