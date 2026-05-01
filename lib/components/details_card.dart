@@ -20,9 +20,13 @@ class DetailsCard extends StatelessWidget {
         child: ExpansionTile(
           backgroundColor: Colors.black12,
           title: CustomText(text: title),
-          children:  <Widget>[
+          children: <Widget>[
             ListTile(
-              title: DetailsCustomText(text:details,fontSize: 24,fontWeight: FontWeight.normal,),
+              title: DetailsCustomText(
+                text: details,
+                fontSize: 24,
+                fontWeight: FontWeight.normal,
+              ),
             ),
           ],
         ),
