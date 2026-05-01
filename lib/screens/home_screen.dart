@@ -8,6 +8,7 @@ import 'package:qodwa/providers/sa7aba_provider.dart';
 import 'package:qodwa/providers/sa7abiat_provider.dart';
 import 'package:qodwa/providers/tab3een_provider.dart';
 import 'package:qodwa/providers/tabe3at_provider.dart';
+import 'package:qodwa/app/custom_route.dart';
 import 'package:qodwa/screens/browsing_screen.dart';
 import 'package:qodwa/values/screen_dimensions.dart';
 
@@ -82,7 +83,7 @@ class HomeScreen extends ConsumerWidget {
                     height: screenHeight(context) * .05,
                   ),
                   HeadersCustomText(
-                    text: 'قدوات',
+                    text: 'قدوة',
                     fontSize: screenWidth(context) * .15,
                   ),
                   SizedBox(
@@ -96,8 +97,8 @@ class HomeScreen extends ConsumerWidget {
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (context) => BrowsingScreen(
+                            FadePageRoute(
+                              page: BrowsingScreen(
                                 title: "من الصحابة",
                                 malesProvider: Sa7abaProvider(),
                                 femalesProvider: Sa7abiatProvider(),
@@ -112,8 +113,8 @@ class HomeScreen extends ConsumerWidget {
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (context) => BrowsingScreen(
+                            FadePageRoute(
+                              page: BrowsingScreen(
                                 title: "من التابعين",
                                 malesProvider: Tab3eenProvider(),
                                 femalesProvider: Tabe3atProvider(),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:qodwa/app/custom_route.dart';
 import 'package:qodwa/components/headers_custom_text.dart';
+import 'package:qodwa/components/soon_dialog.dart';
 import 'package:qodwa/components/theme_switch.dart';
 import '../screens/about_us_screen.dart';
 import 'custom_text.dart';
@@ -35,19 +37,8 @@ class DrawerContent extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  PageRouteBuilder(
-                    pageBuilder: (context, animation, secondaryAnimation) =>
-                        const AboutUsScreen(),
-                    transitionDuration: Duration(
-                      milliseconds: 350,
-                    ),
-                    transitionsBuilder:
-                        (context, animation, secondaryAnimation, child) {
-                      return FadeTransition(
-                        opacity: animation,
-                        child: child,
-                      );
-                    },
+                  FadePageRoute(
+                    page: const AboutUsScreen(),
                   ),
                 );
               },
@@ -86,76 +77,83 @@ class DrawerContent extends StatelessWidget {
                 showDialog(
                   context: context,
                   builder: (context) {
-                    return AlertDialog(
-                      title: const HeadersCustomText(
-                        text: 'دعم التطبيق',
-                        fontSize: 20,
-                      ),
-                      content: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const CustomText(
-                            text:
-                                'يمكنك دعم التطبيق والمساهمة في تطويره من خلال:',
-                          ),
-                          const SizedBox(height: 16),
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.phone_android),
-                            title: const Text('فودافون كاش',
-                                style: TextStyle(fontWeight: FontWeight.bold)),
-                            subtitle:
-                                const Text('اضغط لفتح الرابط في فودافون كاش'),
-                            onTap: () async {
-                              final Uri vfCashUrl = Uri.parse(
-                                  'http://vf.eg/vfcash?id=mt&qrId=3JPMjH');
-                              if (await canLaunchUrl(vfCashUrl)) {
-                                await launchUrl(vfCashUrl,
-                                    mode: LaunchMode.externalApplication);
-                              } else {
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text('لا يمكن فتح الرابط')),
-                                  );
-                                }
-                              }
-                            },
-                          ),
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.account_balance),
-                            title: const Text('إنستاباي (InstaPay)',
-                                style: TextStyle(fontWeight: FontWeight.bold)),
-                            subtitle:
-                                const Text('اضغط لفتح الرابط في إنستاباي'),
-                            onTap: () async {
-                              final Uri instapayUrl = Uri.parse(
-                                  'https://ipn.eg/S/yousef.eldeen/instapay/7zVkAF');
-                              if (await canLaunchUrl(instapayUrl)) {
-                                await launchUrl(instapayUrl,
-                                    mode: LaunchMode.externalApplication);
-                              } else {
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text('لا يمكن فتح الرابط')),
-                                  );
-                                }
-                              }
-                            },
+                    return Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: AlertDialog(
+                        title: const CustomText(
+                          text: 'دعم التطبيق',
+                          fontSize: 20,
+                        ),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const CustomText(
+                              text: 'يمكنك دعم التطبيق من خلال',
+                              fontSize: 18,
+                            ),
+                            const SizedBox(height: 16),
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.phone_android),
+                              title: const Text('فودافون كاش',
+                                  style:
+                                      TextStyle(fontWeight: FontWeight.bold)),
+                              subtitle:
+                                  const Text('اضغط لفتح الرابط في فودافون كاش'),
+                              onTap: () async {
+                                SoonDialog(context);
+                                // final Uri vfCashUrl = Uri.parse(
+                                //     'http://vf.eg/vfcash?id=mt&qrId=3JPMjH');
+                                // if (await canLaunchUrl(vfCashUrl)) {
+                                //   await launchUrl(vfCashUrl,
+                                //       mode: LaunchMode.externalApplication);
+                                // } else {
+                                //   if (context.mounted) {
+                                //     ScaffoldMessenger.of(context).showSnackBar(
+                                //       const SnackBar(
+                                //           content: Text('لا يمكن فتح الرابط')),
+                                //     );
+                                //   }
+                                // }
+                              },
+                            ),
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.account_balance),
+                              title: const Text('إنستاباي (InstaPay)',
+                                  style:
+                                      TextStyle(fontWeight: FontWeight.bold)),
+                              subtitle:
+                                  const Text('اضغط لفتح الرابط في إنستاباي'),
+                              onTap: () async {
+                                SoonDialog(context);
+                                // final Uri instapayUrl = Uri.parse(
+                                //     'https://ipn.eg/S/yousef.eldeen/instapay/7zVkAF');
+                                // if (await canLaunchUrl(instapayUrl)) {
+                                //   await launchUrl(instapayUrl,
+                                //       mode: LaunchMode.externalApplication);
+                                // } else {
+                                //   if (context.mounted) {
+                                //     ScaffoldMessenger.of(context).showSnackBar(
+                                //       const SnackBar(
+                                //           content: Text('لا يمكن فتح الرابط')),
+                                //     );
+                                //   }
+                                // }
+                              },
+                            ),
+                          ],
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: Text(
+                              style: TextStyle(fontSize: 20, color: Colors.red),
+                              'إغلاق',
+                            ),
                           ),
                         ],
                       ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: Text(
-                            style: TextStyle(fontSize: 20, color: Colors.red),
-                            'إغلاق',
-                          ),
-                        ),
-                      ],
                     );
                   },
                 );

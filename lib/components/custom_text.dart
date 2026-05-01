@@ -8,21 +8,24 @@ class CustomText extends ConsumerWidget {
   final FontWeight fontWeight;
   final double fontSize;
   final Color? color;
-  const CustomText({
-    super.key,
-    required this.text,
-    this.fontWeight = FontWeight.bold,
-    this.fontSize = 25,
-    this.color
-  });
+  const CustomText(
+      {super.key,
+      required this.text,
+      this.fontWeight = FontWeight.bold,
+      this.fontSize = 25,
+      this.color});
 
   @override
-  Widget build(BuildContext context,WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
     return Text(
       text,
       style: TextStyle(
-        color: color!=null?color: themeMode ==ThemeMode.light?kLightPrimaryColor:kDarkSecondaryColor,
+        color: color != null
+            ? color
+            : themeMode == ThemeMode.light
+                ? kLightPrimaryColor
+                : Colors.white70,
         fontWeight: fontWeight,
         fontSize: fontSize,
       ),
