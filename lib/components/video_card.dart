@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/providers/theme_provider.dart';
+import 'package:qodwa/providers/favorites_provider.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class VideoCard extends ConsumerStatefulWidget {
@@ -56,6 +60,9 @@ class _VideoCardState extends ConsumerState<VideoCard> {
   Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeProvider);
     final isDark = themeMode == ThemeMode.dark;
+    final favorites = ref.watch(favoritesProvider);
+    final isFavorited =
+        favorites.any((v) => v.title == widget.title && v.link == widget.link);
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -158,23 +165,96 @@ class _VideoCardState extends ConsumerState<VideoCard> {
                   const SizedBox(height: 8),
                   // Subtle indicator of video source
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Icon(
-                        Icons.play_circle_filled_rounded,
-                        size: 16,
-                        color: isDark ? Colors.white38 : Colors.black38,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'YouTube Video',
-                        style: TextStyle(
-                          fontSize: 12,
-                          letterSpacing: 0.5,
-                          color: isDark ? Colors.white38 : Colors.black38,
-                          fontWeight: FontWeight.w500,
+                      GestureDetector(
+                          onTap: () {
+                            ref
+                                .read(favoritesProvider.notifier)
+                                .toggleFavorite(widget.title, widget.link);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(isFavorited
+                                    ? 'تم الحذف من المفضلة'
+                                    : 'تمت الإضافة إلى المفضلة'),
+                                duration: const Duration(seconds: 1),
+                              ),
+                            );
+                          },
+                          child: Row(
+                            children: [
+                              FaIcon(
+                                isFavorited
+                                    ? FontAwesomeIcons.solidBookmark
+                                    : FontAwesomeIcons.bookmark,
+                                size: 15,
+                                color: isFavorited
+                                    ? Colors.amber
+                                    : (isDark
+                                        ? Colors.white38
+                                        : Colors.black38),
+                              ),
+                              const SizedBox(width: 8),
+                              CustomText(
+                                text: isFavorited
+                                    ? "في المفضلة"
+                                    : "إضافة إلى المفضلة",
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: isFavorited
+                                    ? Colors.amber
+                                    : (isDark
+                                        ? Colors.white38
+                                        : Colors.black38),
+                              ),
+                            ],
+                          )),
+                      GestureDetector(
+                        onTap: () {
+                          // ignore: deprecated_member_use
+                          Share.share(
+                              ' ${widget.link} : ${widget.title} , تمت المشاركة من تطبيق قدوة');
+                        },
+                        child: Row(
+                          children: [
+                            FaIcon(
+                              FontAwesomeIcons.share,
+                              size: 15,
+                              color: Colors.green,
+                            ),
+                            const SizedBox(width: 8),
+                            CustomText(
+                              text: "مشاركة الفيديو",
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: isDark ? Colors.white38 : Colors.black38,
+                            ),
+                          ],
                         ),
                       ),
+                      GestureDetector(
+                        onTap: () {
+                          launchUrl(Uri.parse(widget.link));
+                        },
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            FaIcon(
+                              FontAwesomeIcons.youtube,
+                              size: 15,
+                              color: Colors.red,
+                            ),
+                            const SizedBox(width: 8),
+                            CustomText(
+                              text: "افتح في يوتيوب",
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: isDark ? Colors.white38 : Colors.black38,
+                            ),
+                          ],
+                        ),
+                      )
                     ],
                   ),
                 ],

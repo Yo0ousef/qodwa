@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_advanced_drawer/flutter_advanced_drawer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:qodwa/components/headers_custom_text.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:qodwa/app/custom_route.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/home_screen_card.dart';
-import 'package:qodwa/providers/sa7aba_provider.dart';
-import 'package:qodwa/providers/sa7abiat_provider.dart';
-import 'package:qodwa/providers/tab3een_provider.dart';
-import 'package:qodwa/providers/tabe3at_provider.dart';
-import 'package:qodwa/app/custom_route.dart';
+import 'package:qodwa/providers/all_persons_providers.dart';
 import 'package:qodwa/screens/browsing_screen.dart';
+import 'package:qodwa/screens/saved_videos.dart';
 import 'package:qodwa/values/screen_dimensions.dart';
 
 import '../components/drawer_content.dart';
@@ -57,6 +55,24 @@ class HomeScreen extends ConsumerWidget {
         drawer: DrawerContent(),
         child: Scaffold(
           appBar: AppBar(
+            actions: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                ),
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      FadePageRoute(
+                        page: SavedVideosScreen(),
+                      ),
+                    );
+                  },
+                  icon: FaIcon(FontAwesomeIcons.bookmark),
+                ),
+              )
+            ],
             leading: IconButton(
               onPressed: _handleMenuButton,
               icon: ValueListenableBuilder<AdvancedDrawerValue>(
@@ -75,77 +91,70 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
-          body: Center(
-            child: ThemeModeBackground(
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: screenHeight(context) * .05,
-                  ),
-                  HeadersCustomText(
-                    text: 'قدوة',
-                    fontSize: screenWidth(context) * .15,
-                  ),
-                  SizedBox(
-                    height: screenHeight(context) * .25,
-                  ),
-                  Row(
+          body: ThemeModeBackground(
+            child: SizedBox(
+              width: double.infinity,
+              child: CustomScrollView(slivers: [
+                SliverToBoxAdapter(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      HomeScreenCard(
-                        text: 'صحابة',
-                        width: screenWidth(context) * .4,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            FadePageRoute(
-                              page: BrowsingScreen(
-                                title: "من الصحابة",
-                                malesProvider: Sa7abaProvider(),
-                                femalesProvider: Sa7abiatProvider(),
-                              ),
-                            ),
-                          );
-                        },
+                      SizedBox(height: screenHeight(context) * 0.05),
+                      Hero(
+                        tag: 'app_logo',
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: 250,
+                          ),
+                          child: Image.asset(
+                            'assets/images/logo.png',
+                            width: screenWidth(context) * .5,
+                          ),
+                        ),
                       ),
-                      HomeScreenCard(
-                        text: 'تابعين',
-                        width: screenWidth(context) * .4,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            FadePageRoute(
-                              page: BrowsingScreen(
-                                title: "من التابعين",
-                                malesProvider: Tab3eenProvider(),
-                                femalesProvider: Tabe3atProvider(),
-                              ),
-                            ),
-                          );
-                        },
+                      SizedBox(height: screenHeight(context) * 0.05),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 20,
+                        runSpacing: 20,
+                        children: [
+                          HomeScreenCard(
+                            text: 'صحابة',
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                FadePageRoute(
+                                  page: BrowsingScreen(
+                                    title: "من الصحابة",
+                                    malesProvider: ref.read(sa7abaProvider),
+                                    femalesProvider: ref.read(sa7abiatProvider),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          HomeScreenCard(
+                            text: 'تابعين',
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                FadePageRoute(
+                                  page: BrowsingScreen(
+                                    title: "من التابعين",
+                                    malesProvider: ref.read(tab3eenProvider),
+                                    femalesProvider: ref.read(tabe3atProvider),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: screenHeight(context) * .02,
-                  ),
-                  // HomeScreenCard(
-                  //   text: 'شخصيات مؤثرة',
-                  //   width: screenWidth(context) * .5,
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //       context,
-                  //       MaterialPageRoute(
-                  //         builder: (context) => BrowsingScreen(
-                  //           title: "شخصيات مؤثرة",
-                  //           requestFunction: PersonProvider()
-                  //             ..getAllInfluencers(),
-                  //         ),
-                  //       ),
-                  //     );
-                  //   },
-                  // ),
-                ],
-              ),
+                )
+              ]),
             ),
           ),
         ),

@@ -42,4 +42,19 @@ class Person {
           : <String, dynamic>{},
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'nickname': nickname,
+      'name': name,
+      'lineage': lineage,
+      'looks': looks,
+      'sons': sons,
+      'death': death,
+      'stories': stories,
+      'resources': resources,
+      'videos': videos,
+    };
+  }
 }

@@ -8,21 +8,27 @@ class HeadersCustomText extends ConsumerWidget {
   final FontWeight fontWeight;
   final double fontSize;
   final Color? color;
-  const HeadersCustomText({
-    super.key,
-    required this.text,
-    this.fontWeight = FontWeight.bold,
-    this.fontSize = 25,
-    this.color
-  });
+  final TextAlign? textAlign;
+  const HeadersCustomText(
+      {super.key,
+      required this.text,
+      this.fontWeight = FontWeight.bold,
+      this.fontSize = 25,
+      this.color,
+      this.textAlign});
 
   @override
-  Widget build(BuildContext context,WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
     return Text(
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
       text,
+      textAlign: textAlign ?? TextAlign.center,
       style: TextStyle(
-        color:  themeMode ==ThemeMode.light?kLightPrimaryColor:kDarkPrimaryColor,
+        color: themeMode == ThemeMode.light
+            ? kLightPrimaryColor
+            : kDarkPrimaryColor,
         fontWeight: fontWeight,
         fontSize: fontSize,
       ),

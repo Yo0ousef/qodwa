@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:qodwa/classes/persons.dart';
+import 'package:qodwa/services/cache_service.dart';
 
 /// Abstract base for all person-list providers.
-///
-/// Extend this class for each Supabase table (Sa7aba, Tab3een, etc.).
-/// Override [fetchAll] with your specific [PersonService] call.
 abstract class BasePersonProvider with ChangeNotifier {
   List<Person> _persons = [];
   bool _isLoading = false;
@@ -14,10 +12,30 @@ abstract class BasePersonProvider with ChangeNotifier {
   bool get isLoading         => _isLoading;
   bool get hasFetched        => _hasFetched;
 
-  /// Fetches from the network only if not already fetched.
+  /// Subclasses must provide the Supabase table name for caching.
+  String get tableName;
+
+  /// Fetches from cache first, then triggers a background refresh from Supabase.
   Future<void> fetchIfNeeded() async {
     print('🔄 [${runtimeType}] fetchIfNeeded called (hasFetched: $_hasFetched, isLoading: $_isLoading)');
     if (_hasFetched || _isLoading) return;
+
+    // 1. Try to load from Cache first for instant UI response
+    final cached = await CacheService.getPersons(tableName);
+    if (cached != null && cached.isNotEmpty) {
+      print('📦 [${runtimeType}] Loaded ${cached.length} items from Cache.');
+      _persons = cached;
+      _hasFetched = true;
+      notifyListeners();
+    }
+
+    // 2. Trigger a fetch from Supabase to ensure data is up to date (Background Refresh)
+    await fetchAll();
+  }
+
+  /// Forces a fresh fetch from Supabase, ignoring cache.
+  Future<void> refresh() async {
+    print('🔄 [${runtimeType}] Manual refresh triggered.');
     await fetchAll();
   }
 
@@ -30,14 +48,21 @@ abstract class BasePersonProvider with ChangeNotifier {
     notifyListeners();
     try {
       print('📡 [${runtimeType}] Starting fetch from Supabase...');
-      _persons = await fetcher();
-      _hasFetched = true;
-      print('✅ [${runtimeType}] Fetch completed: ${_persons.length} items found.');
+      final fetchedList = await fetcher();
+      if (fetchedList.isNotEmpty) {
+        _persons = fetchedList;
+        _hasFetched = true;
+        // Update Cache
+        await CacheService.savePersons(tableName, _persons);
+        print('✅ [${runtimeType}] Fetch completed and cached: ${_persons.length} items.');
+      }
     } catch (e, stack) {
-      // 🚨 Detailed logging: crucial for finding the exact row or type error
       print('🚨 [${runtimeType}] Error during fetch: $e');
       print('Stacktrace: $stack');
-      _persons = [];
+      // If we have cached data, don't clear it on error
+      if (_persons.isEmpty) {
+        _persons = [];
+      }
     } finally {
       _isLoading = false;
       notifyListeners();

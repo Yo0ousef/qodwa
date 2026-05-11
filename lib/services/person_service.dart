@@ -20,14 +20,20 @@ class PersonService {
   Future<List<Person>> fetchTabe3at() => _fetchFromTable(_tab3enatTable);
 
   // ── private helper ───────────────────────────────────────────────────────────
-  Future<List<Person>> _fetchFromTable(String table) async {
+  Future<List<Person>> _fetchFromTable(String table, {Function(List<Person>)? onSuccess}) async {
     final response = await SupabaseService.client
         .from(table)
         .select()
         .order('id', ascending: true);
 
-    return (response as List<dynamic>)
+    final list = (response as List<dynamic>)
         .map((row) => Person.fromJson(Map<String, dynamic>.from(row as Map)))
         .toList();
+
+    if (onSuccess != null) {
+      onSuccess(list);
+    }
+
+    return list;
   }
 }

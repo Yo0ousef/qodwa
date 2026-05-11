@@ -30,6 +30,8 @@ class AboutUsScreen extends StatelessWidget {
                   right: 16,
                 ),
                 child: ExpansionTile(
+                  iconColor: Colors.white,
+                  collapsedIconColor: kLightPrimaryColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       12,
@@ -62,6 +64,8 @@ class AboutUsScreen extends StatelessWidget {
                   right: 16,
                 ),
                 child: ExpansionTile(
+                  iconColor: Colors.white,
+                  collapsedIconColor: kLightPrimaryColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       12,
@@ -94,6 +98,8 @@ class AboutUsScreen extends StatelessWidget {
                   right: 16,
                 ),
                 child: ExpansionTile(
+                  iconColor: Colors.white,
+                  collapsedIconColor: kLightPrimaryColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       12,
@@ -127,6 +133,8 @@ class AboutUsScreen extends StatelessWidget {
                   bottom: 30,
                 ),
                 child: ExpansionTile(
+                  iconColor: Colors.white,
+                  collapsedIconColor: kLightPrimaryColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       12,

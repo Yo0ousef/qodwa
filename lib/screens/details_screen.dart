@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:qodwa/classes/persons.dart';
 import 'package:qodwa/components/headers_custom_text.dart';
+import 'package:qodwa/components/resource_card.dart';
 import 'package:qodwa/components/story_card.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
@@ -38,6 +39,7 @@ class DetailsScreen extends StatelessWidget {
                   DetailsCard(title: 'ذكر الوفاة', details: person.death),
                 SizedBox(height: screenHeight(context) * 0.04),
                 HeadersCustomText(
+                  textAlign: TextAlign.right,
                   text: "قصص و عبر:",
                   fontSize: 30,
                 ),
@@ -58,9 +60,9 @@ class DetailsScreen extends StatelessWidget {
                 SizedBox(height: screenHeight(context) * 0.02),
                 ...person.resources.entries
                     .map(
-                      (entry) => StoryCard(
-                        content: entry.value['content']?.toString() ?? '',
+                      (entry) => ResourceCard(
                         title: entry.value['title']?.toString() ?? '',
+                        link: entry.value['content']?.toString() ?? '',
                       ),
                     )
                     .toList(),

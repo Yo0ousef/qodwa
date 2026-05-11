@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:qodwa/app/custom_route.dart';
 import 'package:qodwa/components/headers_custom_text.dart';
-import 'package:qodwa/components/soon_dialog.dart';
+import 'package:qodwa/helpers/soon_dialog.dart';
 import 'package:qodwa/components/theme_switch.dart';
 import '../screens/about_us_screen.dart';
 import 'custom_text.dart';
@@ -42,8 +43,9 @@ class DrawerContent extends StatelessWidget {
                   ),
                 );
               },
-              leading: Icon(
-                Icons.question_mark_rounded,
+              leading: const FaIcon(
+                FontAwesomeIcons.circleInfo,
+                color: Colors.blue,
               ),
               title: HeadersCustomText(
                 text: 'حول تطبيق قدوة',
@@ -64,8 +66,9 @@ class DrawerContent extends StatelessWidget {
                   }
                 }
               },
-              leading: const Icon(
-                Icons.chat_rounded,
+              leading: const FaIcon(
+                FontAwesomeIcons.whatsapp,
+                color: Colors.green,
               ),
               title: const HeadersCustomText(
                 text: 'تواصل معنا عبر الواتساب',
@@ -94,7 +97,9 @@ class DrawerContent extends StatelessWidget {
                             const SizedBox(height: 16),
                             ListTile(
                               contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.phone_android),
+                              leading: const FaIcon(
+                                  FontAwesomeIcons.mobileRetro,
+                                  color: Colors.red),
                               title: const Text('فودافون كاش',
                                   style:
                                       TextStyle(fontWeight: FontWeight.bold)),
@@ -119,7 +124,8 @@ class DrawerContent extends StatelessWidget {
                             ),
                             ListTile(
                               contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.account_balance),
+                              leading: const FaIcon(FontAwesomeIcons.landmark,
+                                  color: Colors.deepPurple),
                               title: const Text('إنستاباي (InstaPay)',
                                   style:
                                       TextStyle(fontWeight: FontWeight.bold)),
@@ -158,9 +164,8 @@ class DrawerContent extends StatelessWidget {
                   },
                 );
               },
-              leading: const Icon(
-                Icons.favorite_border_rounded,
-              ),
+              leading:
+                  const FaIcon(FontAwesomeIcons.solidHeart, color: Colors.red),
               title: const HeadersCustomText(
                 text: 'دعم التطبيق',
                 fontSize: 20,

@@ -6,12 +6,10 @@ import 'package:qodwa/values/screen_dimensions.dart';
 
 class HomeScreenCard extends ConsumerWidget {
   final String text;
-  final double width;
   final VoidCallback onTap;
   const HomeScreenCard({
     super.key,
     required this.text,
-    required this.width,
     required this.onTap,
   });
 
@@ -20,14 +18,19 @@ class HomeScreenCard extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final isDark = themeMode == ThemeMode.dark;
 
+    double cardWidth = screenWidth(context) * .42;
+    if (cardWidth < 140) cardWidth = 140;
+    if (cardWidth > 220) cardWidth = 220;
+
+    double cardHeight = screenHeight(context) * .18;
+    if (cardHeight < 140) cardHeight = 140;
+    if (cardHeight > 220) cardHeight = 220;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: screenHeight(context) * .18,
-        width: width,
-        margin: EdgeInsets.symmetric(
-            horizontal: screenWidth(context) * .05,
-            vertical: screenHeight(context) * .015),
+        height: cardHeight,
+        width: cardWidth,
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -45,7 +48,7 @@ class HomeScreenCard extends ConsumerWidget {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.1),
+              color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.08),
               spreadRadius: 0,
               blurRadius: 20,
               offset: const Offset(0, 10),
@@ -81,7 +84,7 @@ class HomeScreenCard extends ConsumerWidget {
                             : text == 'فيديوهات'
                                 ? Icons.play_circle_fill_rounded
                                 : Icons.star_rounded,
-                size: screenWidth(context) * 0.1,
+                size: cardWidth * 0.25,
                 color: isDark ? kDarkSecondaryColor : kLightPrimaryColor,
               ),
               const SizedBox(height: 12),
@@ -89,7 +92,7 @@ class HomeScreenCard extends ConsumerWidget {
                 text,
                 style: TextStyle(
                   color: isDark ? Colors.white : kLightPrimaryColor,
-                  fontSize: screenWidth(context) * .06,
+                  fontSize: cardWidth * 0.14,
                   fontWeight: FontWeight.bold,
                 ),
               ),

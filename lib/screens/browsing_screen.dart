@@ -90,9 +90,16 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(
-          child: HeadersCustomText(text: widget.title, fontSize: 35),
-        ),
+        centerTitle: true,
+        title: HeadersCustomText(text: widget.title, fontSize: 35),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh_rounded),
+            onPressed: () {
+              activeProvider.refresh();
+            },
+          ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60),
           child: Padding(
@@ -133,7 +140,7 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
                     hasScrollBody: false,
                     child: Center(
                       child: CustomText(
-                        text: 'لا يوجد بيانات',
+                        text: 'تأكد من إتصال الإنترنت',
                         color: Colors.white,
                       ),
                     ),
