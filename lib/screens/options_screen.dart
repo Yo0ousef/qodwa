@@ -26,7 +26,7 @@ class OptionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -34,12 +34,14 @@ class OptionsScreen extends StatelessWidget {
           automaticallyImplyLeading: false,
           elevation: 0,
           leading: IconButton(
-            icon: Icon(Icons.arrow_back_ios, color: isDark ? Colors.white : kLightTextPrimary),
+            icon: Icon(Icons.arrow_back_ios,
+                color: isDark ? Colors.white : kLightTextPrimary),
             onPressed: () => Navigator.pop(context),
           ),
           actions: [
             IconButton(
-              icon: Icon(Icons.home, color: isDark ? Colors.white : kLightTextPrimary),
+              icon: Icon(Icons.home,
+                  color: isDark ? Colors.white : kLightTextPrimary),
               onPressed: () {
                 Navigator.pushAndRemoveUntil(
                     context,
@@ -64,23 +66,34 @@ class OptionsScreen extends StatelessWidget {
                           children: [
                             CircleAvatar(
                               radius: 70,
-                              backgroundColor: isDark ? kDarkSurface : kLightPrimaryColor.withValues(alpha: 0.1),
+                              backgroundColor: isDark
+                                  ? kDarkSurface
+                                  : kLightPrimaryColor.withValues(alpha: 0.1),
                               child: Text(
                                 firstWord,
                                 style: GoogleFonts.vibes(
                                   fontSize: 48,
                                   fontWeight: FontWeight.bold,
-                                  color: isDark ? kDarkPrimaryColor : kLightPrimaryColor,
+                                  color: isDark
+                                      ? kDarkPrimaryColor
+                                      : kLightPrimaryColor,
                                 ),
                               ),
                             ),
                             const SizedBox(height: 16),
-                            Text(
-                              person.name,
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: isDark ? kDarkTextPrimary : kLightTextPrimary,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 14.0, horizontal: 60.0),
+                              child: Text(
+                                textAlign: TextAlign.center,
+                                person.name,
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: isDark
+                                      ? kDarkTextPrimary
+                                      : kLightTextPrimary,
+                                ),
                               ),
                             ),
                             if (person.death.isNotEmpty)
@@ -88,33 +101,43 @@ class OptionsScreen extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 14.0, horizontal: 16.0),
                                 child: Text(
+                                  maxLines: 6,
+                                  overflow: TextOverflow.fade,
                                   person.death,
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
-                                    color: isDark ? kDarkTextSecondary : kLightTextSecondary,
+                                    color: isDark
+                                        ? kDarkTextSecondary
+                                        : kLightTextSecondary,
                                   ),
                                 ),
                               ),
                           ],
                         ),
+                        SizedBox(height: 20),
                         // Bottom Section
                         Expanded(
                           child: Container(
                             width: double.infinity,
                             decoration: BoxDecoration(
-                              color: isDark ? Theme.of(context).cardColor : Colors.white,
+                              color: isDark
+                                  ? Theme.of(context).cardColor
+                                  : Colors.white,
                               borderRadius: const BorderRadius.only(
                                 topLeft: Radius.circular(30),
                                 topRight: Radius.circular(30),
                               ),
-                              boxShadow: isDark ? [] : [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.06),
-                                  blurRadius: 20,
-                                  offset: const Offset(0, -4),
-                                ),
-                              ],
+                              boxShadow: isDark
+                                  ? []
+                                  : [
+                                      BoxShadow(
+                                        color: Colors.black
+                                            .withValues(alpha: 0.06),
+                                        blurRadius: 20,
+                                        offset: const Offset(0, -4),
+                                      ),
+                                    ],
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(24.0),
@@ -126,7 +149,9 @@ class OptionsScreen extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
-                                      color: isDark ? kDarkTextPrimary : kLightTextPrimary,
+                                      color: isDark
+                                          ? kDarkTextPrimary
+                                          : kLightTextPrimary,
                                     ),
                                   ),
                                   const SizedBox(height: 24),
@@ -191,10 +216,14 @@ class OptionsScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isDark ? kDarkBackgroundStart : kLightPrimaryColor.withValues(alpha: 0.04),
+          color: isDark
+              ? kDarkBackgroundStart
+              : kLightPrimaryColor.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isDark ? Colors.white12 : kLightPrimaryColor.withValues(alpha: 0.15),
+            color: isDark
+                ? Colors.white12
+                : kLightPrimaryColor.withValues(alpha: 0.15),
           ),
         ),
         child: Row(
@@ -202,10 +231,14 @@ class OptionsScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: isDark ? kDarkSurface : kLightPrimaryColor.withValues(alpha: 0.08),
+                color: isDark
+                    ? kDarkSurface
+                    : kLightPrimaryColor.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: isDark ? kDarkPrimaryColor : kLightPrimaryColor, size: 30),
+              child: Icon(icon,
+                  color: isDark ? kDarkPrimaryColor : kLightPrimaryColor,
+                  size: 30),
             ),
             const SizedBox(width: 16),
             Expanded(
