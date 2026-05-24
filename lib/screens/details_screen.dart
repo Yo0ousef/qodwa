@@ -5,6 +5,7 @@ import 'package:qodwa/components/resource_card.dart';
 import 'package:qodwa/components/story_card.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/components/custom_text.dart';
+import 'package:qodwa/screens/home_screen.dart';
 import 'package:qodwa/components/details_card.dart';
 import 'package:qodwa/values/screen_dimensions.dart';
 
@@ -17,6 +18,28 @@ class DetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          icon: const Icon(Icons.home),
+          onPressed: () {
+            Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => HomeScreen()),
+                (route) => false);
+          },
+        ),
+        centerTitle: true,
+        title: HeadersCustomText(
+          text: person.name_ui,
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.arrow_forward_ios),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      ),
       body: ThemeModeBackground(
         child: Directionality(
           textDirection: TextDirection.rtl,
@@ -68,13 +91,6 @@ class DetailsScreen extends StatelessWidget {
                     .toList(),
               ],
             ),
-          ),
-        ),
-      ),
-      appBar: AppBar(
-        title: Center(
-          child: HeadersCustomText(
-            text: person.nickname,
           ),
         ),
       ),

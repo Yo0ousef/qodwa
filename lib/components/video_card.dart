@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:qodwa/components/custom_text.dart';
 import 'package:qodwa/providers/theme_provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:qodwa/providers/favorites_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -127,9 +128,13 @@ class _VideoCardState extends ConsumerState<VideoCard> {
                       child: Container(
                         color: isDark ? Colors.black26 : Colors.grey[200],
                         child: Center(
-                          child: CircularProgressIndicator(
-                            color: isDark ? Colors.white70 : Colors.black54,
-                            strokeWidth: 2,
+                          child: Skeletonizer(
+                            enabled: true,
+                            child: Icon(
+                              Icons.play_circle_outline,
+                              size: 64,
+                              color: isDark ? Colors.white70 : Colors.black54,
+                            ),
                           ),
                         ),
                       ),

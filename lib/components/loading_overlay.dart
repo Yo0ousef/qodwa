@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qodwa/providers/loading_provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class LoadingOverlay extends ConsumerWidget {
   const LoadingOverlay({super.key});
@@ -46,9 +47,13 @@ class LoadingOverlay extends ConsumerWidget {
                             ),
                           ],
                         ),
-                        child: const CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 3,
+                        child: const Skeletonizer(
+                          enabled: true,
+                          child: Icon(
+                            Icons.downloading,
+                            size: 48,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),

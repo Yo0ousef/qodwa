@@ -4,6 +4,7 @@ import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/providers/favorites_provider.dart';
 import 'package:qodwa/components/video_card.dart';
+import 'package:qodwa/screens/home_screen.dart';
 
 class SavedVideosScreen extends ConsumerWidget {
   const SavedVideosScreen({super.key});
@@ -17,8 +18,24 @@ class SavedVideosScreen extends ConsumerWidget {
     return ThemeModeBackground(
       child: Scaffold(
         appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leading: IconButton(
+            icon: const Icon(Icons.home),
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomeScreen()),
+                  (route) => false);
+            },
+          ),
           centerTitle: true,
           title: const HeadersCustomText(text: "الفيديوهات المحفوظة", fontSize: 26),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.arrow_forward_ios),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ],
         ),
         body: Directionality(
           textDirection: TextDirection.rtl,

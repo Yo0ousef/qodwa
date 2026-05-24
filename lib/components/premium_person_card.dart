@@ -104,12 +104,13 @@ class _PremiumPersonCardState extends State<PremiumPersonCard>
                   padding: const EdgeInsets.all(20),
                   child: Row(
                     children: [
+                      const SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.person.nickname,
+                              widget.person.name_ui,
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
@@ -119,17 +120,17 @@ class _PremiumPersonCardState extends State<PremiumPersonCard>
                                 letterSpacing: 0.5,
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              widget.person.name,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: widget.isDark
-                                    ? Colors.white.withValues(alpha: .6)
-                                    : Colors.black.withValues(alpha: .5),
-                                fontStyle: FontStyle.italic,
-                              ),
-                            ),
+                            // const SizedBox(height: 4),
+                            // Text(
+                            //   widget.person.name,
+                            //   style: TextStyle(
+                            //     fontSize: 14,
+                            //     color: widget.isDark
+                            //         ? Colors.white.withValues(alpha: .6)
+                            //         : Colors.black.withValues(alpha: .5),
+                            //     fontStyle: FontStyle.italic,
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),

@@ -1,14 +1,14 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qodwa/providers/theme_provider.dart';
-import 'package:qodwa/themes/themes.dart';
+import 'package:qodwa/values/constants.dart';
 
 class ThemeModeBackground extends ConsumerWidget {
-  const ThemeModeBackground( {super.key , required this.child});
-final Widget child ;
+  const ThemeModeBackground({super.key, required this.child});
+  final Widget child;
+
   @override
-  Widget build(BuildContext context , WidgetRef  ref) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
     return Container(
       decoration: BoxDecoration(
@@ -17,17 +17,16 @@ final Widget child ;
           end: Alignment.bottomCenter,
           colors: themeMode == ThemeMode.dark
               ? [
-                  AppTheme.darkTheme.secondaryHeaderColor,
-                  AppTheme.darkTheme.primaryColor,
+                  kDarkBackgroundStart,
+                  kDarkBackgroundEnd,
                 ]
               : [
-                  AppTheme.lightTheme.secondaryHeaderColor,
-                  AppTheme.lightTheme.primaryColor,
+                  kLightBackgroundStart,
+                  kLightBackgroundEnd,
                 ],
         ),
       ),
       child: child,
     );
-
   }
 }

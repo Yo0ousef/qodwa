@@ -6,6 +6,7 @@ class Person {
   final String looks;
   final String sons;
   final String death;
+  final String name_ui;
   final Map<String, dynamic> stories;
   final Map<String, dynamic> resources;
   final Map<String, dynamic> videos;
@@ -18,6 +19,7 @@ class Person {
       required this.looks,
       required this.sons,
       required this.death,
+      required this.name_ui,
       required this.stories,
       required this.resources,
       required this.videos});
@@ -27,6 +29,7 @@ class Person {
       id: (json['id'] as num).toInt(),
       nickname: json['nickname'] ?? '',
       name: json['name'] ?? '',
+      name_ui: json['name_ui'] ?? '',
       lineage: json['lineage'] ?? '',
       looks: json['looks'] ?? '',
       sons: json['sons'] ?? '',
@@ -52,6 +55,7 @@ class Person {
       'looks': looks,
       'sons': sons,
       'death': death,
+      'name_ui': name_ui,
       'stories': stories,
       'resources': resources,
       'videos': videos,

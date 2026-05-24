@@ -7,7 +7,8 @@ import 'package:qodwa/components/headers_custom_text.dart';
 import 'package:qodwa/components/theme_mode_background.dart';
 import 'package:qodwa/providers/base_person_provider.dart';
 import 'package:qodwa/values/constants.dart';
-import 'package:qodwa/values/screen_dimensions.dart';
+import 'package:qodwa/screens/home_screen.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 /// Displays a browsable list of persons with a male/female toggle.
 ///
@@ -90,9 +91,23 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          icon: const Icon(Icons.home),
+          onPressed: () {
+            Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => HomeScreen()),
+                (route) => false);
+          },
+        ),
         centerTitle: true,
         title: HeadersCustomText(text: widget.title, fontSize: 35),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.arrow_forward_ios),
+            onPressed: () => Navigator.pop(context),
+          ),
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             onPressed: () {
@@ -105,7 +120,7 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
           child: Padding(
             padding: EdgeInsets.symmetric(
               vertical: 8.0,
-              horizontal: screenWidth(context) * 0.06,
+              horizontal: 16.0,
             ),
             child:
                 _isSearching ? _buildSearchField() : _buildSearchPlaceholder(),
@@ -117,8 +132,8 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
           textDirection: TextDirection.rtl,
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: screenWidth(context) * 0.05,
-              vertical: screenHeight(context) * 0.01,
+              horizontal: 16.0,
+              vertical: 8.0,
             ),
             child: CustomScrollView(
               slivers: [
@@ -129,10 +144,25 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
                   selectFemalesFunction: _selectFemales,
                 ),
                 if (activeProvider.isLoading)
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: CircularProgressIndicator(color: Colors.white),
+                  Skeletonizer.sliver(
+                    enabled: true,
+                    child: BrowsingScreenBody(
+                      list: List.generate(
+                        6,
+                        (index) => Person(
+                          id: index,
+                          name: 'اسم تجريبي',
+                          nickname: 'لقب تجريبي',
+                          lineage: '',
+                          looks: '',
+                          name_ui: '',
+                          sons: '',
+                          death: '',
+                          stories: {},
+                          resources: {},
+                          videos: {},
+                        ),
+                      ),
                     ),
                   )
                 else if (activeProvider.persons.isEmpty)
@@ -158,31 +188,34 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
   // ── search widgets ─────────────────────────────────────────────────────────
 
   Widget _buildSearchField() {
-    return TextField(
-      controller: _searchController,
-      autofocus: true,
-      onChanged: (value) =>
-          setState(() => _searchQuery = value.trim().toLowerCase()),
-      decoration: InputDecoration(
-        hintText: '... ابحث هنا',
-        fillColor: Colors.white10,
-        filled: true,
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: kLightPrimaryColor),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: Colors.white),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        prefixIcon: Icon(Icons.search, color: kLightPrimaryColor),
-        suffixIcon: IconButton(
-          icon: Icon(Icons.close, color: kLightPrimaryColor),
-          onPressed: () => setState(() {
-            _searchController.clear();
-            _searchQuery = '';
-            _isSearching = false;
-          }),
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: TextField(
+        controller: _searchController,
+        autofocus: true,
+        onChanged: (value) =>
+            setState(() => _searchQuery = value.trim().toLowerCase()),
+        decoration: InputDecoration(
+          hintText: '... ابحث هنا',
+          fillColor: Colors.white10,
+          filled: true,
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: kLightPrimaryColor),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.white),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          prefixIcon: Icon(Icons.search, color: kLightPrimaryColor),
+          suffixIcon: IconButton(
+            icon: Icon(Icons.close, color: kLightPrimaryColor),
+            onPressed: () => setState(() {
+              _searchController.clear();
+              _searchQuery = '';
+              _isSearching = false;
+            }),
+          ),
         ),
       ),
     );
@@ -198,9 +231,8 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        alignment: Alignment.centerRight,
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.search, color: kLightPrimaryColor),
             const SizedBox(width: 10),
