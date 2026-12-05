@@ -53,13 +53,6 @@ class _VideoCardState extends State<VideoCard> {
     _activeControllers.add(_controller);
   }
 
-  static void pauseAll() {
-    for (final controller in _activeControllers.toList()) {
-      if (controller.value.isReady && controller.value.isPlaying) {
-        controller.pause();
-      }
-    }
-  }
 
   @override
   void dispose() {

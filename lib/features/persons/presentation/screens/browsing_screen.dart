@@ -171,8 +171,8 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
                     hasScrollBody: false,
                     child: Center(
                       child: CustomText(
-                        text: state.message,
-                        color: Colors.white,
+                        text: "خطأ في تحميل البيانات , حاول مره أخري",
+                        color: Colors.red.shade400,
                       ),
                     ),
                   )
