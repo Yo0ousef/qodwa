@@ -7,6 +7,7 @@ import 'package:qodwaa/features/videos/presentation/screens/videos_screen.dart';
 import 'package:qodwaa/features/home/presentation/screens/home_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qodwaa/core/theme/app_colors.dart';
+import 'package:qodwaa/core/utils/screen_dimensions.dart';
 
 class OptionsScreen extends StatelessWidget {
   const OptionsScreen({super.key, required this.person});
@@ -34,12 +35,12 @@ class OptionsScreen extends StatelessWidget {
           automaticallyImplyLeading: false,
           elevation: 0,
           leading: IconButton(
-            icon: Icon(Icons.arrow_back_ios,),
+            icon: const Icon(Icons.arrow_back_ios),
             onPressed: () => Navigator.pop(context),
           ),
           actions: [
             IconButton(
-              icon: Icon(Icons.home,),
+              icon: const Icon(Icons.home),
               onPressed: () {
                 Navigator.pushAndRemoveUntil(
                     context,
@@ -67,26 +68,32 @@ class OptionsScreen extends StatelessWidget {
                               backgroundColor: isDark
                                   ? kDarkSurface
                                   : kLightPrimaryColor.withValues(alpha: 0.1),
-                              child: Text(
-                                firstWord,
-                                style: GoogleFonts.vibes(
-                                  fontSize: 48,
-                                  fontWeight: FontWeight.bold,
-                                  color: isDark
-                                      ? kDarkPrimaryColor
-                                      : kLightPrimaryColor,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12.0),
+                                  child: Text(
+                                    firstWord,
+                                    style: GoogleFonts.vibes(
+                                      fontSize: responsiveFontSize(context, 48),
+                                      fontWeight: FontWeight.bold,
+                                      color: isDark
+                                          ? kDarkPrimaryColor
+                                          : kLightPrimaryColor,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
                             const SizedBox(height: 16),
                             Padding(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 14.0, horizontal: 60.0),
+                                  vertical: 14.0, horizontal: 24.0),
                               child: Text(
                                 textAlign: TextAlign.center,
                                 person.name,
                                 style: TextStyle(
-                                  fontSize: 24,
+                                  fontSize: responsiveFontSize(context, 24),
                                   fontWeight: FontWeight.bold,
                                   color: isDark
                                       ? kDarkTextPrimary
@@ -97,13 +104,14 @@ class OptionsScreen extends StatelessWidget {
                             if (person.death.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    vertical: 14.0, horizontal: 16.0),
+                                    vertical: 8.0, horizontal: 16.0),
                                 child: Text(
                                   maxLines: 6,
                                   overflow: TextOverflow.fade,
-                                  person.death,
+                                  textAlign: TextAlign.center,
+                                  person.lineage,
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: responsiveFontSize(context, 14),
                                     fontWeight: FontWeight.bold,
                                     color: isDark
                                         ? kDarkTextSecondary
@@ -113,7 +121,7 @@ class OptionsScreen extends StatelessWidget {
                               ),
                           ],
                         ),
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
                         // Bottom Section
                         Expanded(
                           child: Container(
@@ -141,21 +149,22 @@ class OptionsScreen extends StatelessWidget {
                               padding: const EdgeInsets.all(24.0),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [_buildOptionCard(
-                                  context,
-                                  title: 'مقاطع',
-                                  subtitle: 'شاهد المقاطع والفيديوهات',
-                                  icon: Icons.play_circle_outline,
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      FadePageRoute(
-                                        page: VideosScreen(person: person),
-                                      ),
-                                    );
-                                  },
-                                  isDark: isDark,
-                                ),
+                                children: [
+                                  _buildOptionCard(
+                                    context,
+                                    title: 'مقاطع',
+                                    subtitle: 'شاهد المقاطع والفيديوهات',
+                                    icon: Icons.play_circle_outline,
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        FadePageRoute(
+                                          page: VideosScreen(person: person),
+                                        ),
+                                      );
+                                    },
+                                    isDark: isDark,
+                                  ),
                                   const SizedBox(height: 16),
                                   _buildOptionCard(
                                     context,
@@ -173,7 +182,6 @@ class OptionsScreen extends StatelessWidget {
                                     },
                                     isDark: isDark,
                                   ),
-
                                 ],
                               ),
                             ),
@@ -235,7 +243,7 @@ class OptionsScreen extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: responsiveFontSize(context, 18),
                       fontWeight: FontWeight.bold,
                       color: isDark ? kDarkTextPrimary : kLightTextPrimary,
                     ),
@@ -244,7 +252,7 @@ class OptionsScreen extends StatelessWidget {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: responsiveFontSize(context, 12),
                       color: isDark ? kDarkTextSecondary : kLightTextSecondary,
                     ),
                   ),

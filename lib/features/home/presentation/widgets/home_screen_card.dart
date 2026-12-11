@@ -20,11 +20,11 @@ class HomeScreenCard extends StatelessWidget {
 
     double cardWidth = screenWidth(context) * .42;
     if (cardWidth < 140) cardWidth = 140;
-    if (cardWidth > 220) cardWidth = 220;
+    if (cardWidth > 240) cardWidth = 240;
 
     double cardHeight = screenHeight(context) * .18;
     if (cardHeight < 140) cardHeight = 140;
-    if (cardHeight > 220) cardHeight = 220;
+    if (cardHeight > 240) cardHeight = 240;
 
     return GestureDetector(
       onTap: onTap,
@@ -84,16 +84,22 @@ class HomeScreenCard extends StatelessWidget {
                             : text == 'فيديوهات'
                                 ? Icons.play_circle_fill_rounded
                                 : Icons.star_rounded,
-                size: cardWidth * 0.25,
+                size: (cardWidth * 0.25).clamp(32.0, 56.0),
                 color: isDark ? kDarkSecondaryColor : kLightPrimaryColor,
               ),
               const SizedBox(height: 12),
-              Text(
-                text,
-                style: TextStyle(
-                  color: isDark ? Colors.white : kLightPrimaryColor,
-                  fontSize: cardWidth * 0.14,
-                  fontWeight: FontWeight.bold,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: Text(
+                    text,
+                    style: TextStyle(
+                      color: isDark ? Colors.white : kLightPrimaryColor,
+                      fontSize: responsiveFontSize(context, 20),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ],

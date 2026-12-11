@@ -44,11 +44,7 @@ class DetailsScreen extends StatelessWidget {
         child: Directionality(
           textDirection: TextDirection.rtl,
           child: Padding(
-            padding: EdgeInsets.only(
-              top: screenHeight(context) * .005,
-              right: screenHeight(context) * .01,
-              left: screenHeight(context) * .01,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: ListView(
               children: <Widget>[
                 DetailsCard(title: 'الاسم', details: person.name),
@@ -64,7 +60,7 @@ class DetailsScreen extends StatelessWidget {
                 HeadersCustomText(
                   textAlign: TextAlign.right,
                   text: "قصص و عبر:",
-                  fontSize: 30,
+                  fontSize: 26,
                 ),
                 SizedBox(height: screenHeight(context) * 0.02),
                 ...person.stories.entries
@@ -73,12 +69,11 @@ class DetailsScreen extends StatelessWidget {
                         content: entry.value['content']?.toString() ?? '',
                         title: entry.value['title']?.toString() ?? '',
                       ),
-                    )
-                    .toList(),
+                    ),
                 SizedBox(height: screenHeight(context) * 0.02),
                 CustomText(
                   text: "المصادر :",
-                  fontSize: 30,
+                  fontSize: 26,
                 ),
                 SizedBox(height: screenHeight(context) * 0.02),
                 ...person.resources.entries
@@ -87,8 +82,7 @@ class DetailsScreen extends StatelessWidget {
                         title: entry.value['title']?.toString() ?? '',
                         link: entry.value['content']?.toString() ?? '',
                       ),
-                    )
-                    .toList(),
+                    ),
               ],
             ),
           ),

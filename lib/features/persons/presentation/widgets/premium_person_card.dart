@@ -120,17 +120,6 @@ class _PremiumPersonCardState extends State<PremiumPersonCard>
                                 letterSpacing: 0.5,
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              widget.person.name,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: widget.isDark
-                                    ? Colors.white.withValues(alpha: .6)
-                                    : Colors.black.withValues(alpha: .5),
-                                fontStyle: FontStyle.italic,
-                              ),
-                            ),
                           ],
                         ),
                       ),

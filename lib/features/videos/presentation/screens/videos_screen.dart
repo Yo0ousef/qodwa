@@ -4,7 +4,6 @@ import 'package:qodwaa/features/persons/domain/entities/person.dart';
 import 'package:qodwaa/core/widgets/headers_custom_text.dart';
 import 'package:qodwaa/core/widgets/theme_mode_background.dart';
 import 'package:qodwaa/features/videos/presentation/cubit/videos_cubit.dart';
-import 'package:qodwaa/core/utils/screen_dimensions.dart';
 import 'package:qodwaa/features/home/presentation/screens/home_screen.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:flutter/services.dart';
@@ -47,10 +46,7 @@ class VideosScreen extends StatelessWidget {
         ),
         body: ThemeModeBackground(
           child: Padding(
-            padding: EdgeInsets.only(
-              right: screenHeight(context) * .01,
-              left: screenHeight(context) * .01,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: BlocBuilder<VideosCubit, VideosState>(
               builder: (context, state) {
                 return AnimatedSwitcher(
@@ -64,8 +60,7 @@ class VideosScreen extends StatelessWidget {
                             itemBuilder: (context, index) {
                               return const VideoCard(
                                 title: 'عنوان تجريبي هنا',
-                                link:
-                                    'https://youtu.be/kPkXDbCCVxs',
+                                link: 'https://youtu.be/kPkXDbCCVxs',
                               );
                             },
                           ),

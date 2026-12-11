@@ -120,7 +120,7 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
               horizontal: 16.0,
             ),
             child:
-                _isSearching ? _buildSearchField() : _buildSearchPlaceholder(),
+                _isSearching ? buildSearchField() : buildSearchPlaceholder(),
           ),
         ),
       ),
@@ -200,7 +200,7 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
 
   // ── search widgets ─────────────────────────────────────────────────────────
 
-  Widget _buildSearchField() {
+  Widget buildSearchField() {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: TextField(
@@ -234,7 +234,7 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
     );
   }
 
-  Widget _buildSearchPlaceholder() {
+  Widget buildSearchPlaceholder() {
     return InkWell(
       onTap: () => setState(() => _isSearching = true),
       child: Container(
