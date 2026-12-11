@@ -1,19 +1,20 @@
 import java.io.FileInputStream
 import java.util.Properties
-val keystoreProperties = Properties()
-
-val keystorePropertiesFile = rootProject.file("keystore.properties")
-if(keystorePropertiesFile.exists()) ){
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-}
-
-
-
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+val keystoreProperties = Properties()
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+if(keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+
+
+
 
 android {
     namespace = "com.yousef.qodwaa"
@@ -44,7 +45,7 @@ android {
         create("release"){
             keyAlias = keystoreProperties["keyAlias"] as String
             keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = file(keystoreProperties["storeFile"]?.let { file(it) }
+            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
             storePassword = keystoreProperties["storePassword"] as String
         }
     }
@@ -53,7 +54,7 @@ android {
         release {
 //            signingConfig = signingConfigs.getByName("debug")
             signingConfig = signingConfigs.getByName("release")
-            inMinifyEnabled = false
+            isMinifyEnabled = false
             isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -61,9 +62,7 @@ android {
             )
         }
     }
-        }
-    }
-}
+
 
 kotlin {
     compilerOptions {
