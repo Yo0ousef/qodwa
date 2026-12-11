@@ -141,18 +141,22 @@ class OptionsScreen extends StatelessWidget {
                               padding: const EdgeInsets.all(24.0),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    'اختر نوع المحتوى',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                      color: isDark
-                                          ? kDarkTextPrimary
-                                          : kLightTextPrimary,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 24),
+                                children: [_buildOptionCard(
+                                  context,
+                                  title: 'مقاطع',
+                                  subtitle: 'شاهد المقاطع والفيديوهات',
+                                  icon: Icons.play_circle_outline,
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      FadePageRoute(
+                                        page: VideosScreen(person: person),
+                                      ),
+                                    );
+                                  },
+                                  isDark: isDark,
+                                ),
+                                  const SizedBox(height: 16),
                                   _buildOptionCard(
                                     context,
                                     title: 'نصوص',
@@ -169,22 +173,7 @@ class OptionsScreen extends StatelessWidget {
                                     },
                                     isDark: isDark,
                                   ),
-                                  const SizedBox(height: 16),
-                                  _buildOptionCard(
-                                    context,
-                                    title: 'مقاطع',
-                                    subtitle: 'شاهد المقاطع والفيديوهات',
-                                    icon: Icons.play_circle_outline,
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        FadePageRoute(
-                                          page: VideosScreen(person: person),
-                                        ),
-                                      );
-                                    },
-                                    isDark: isDark,
-                                  ),
+
                                 ],
                               ),
                             ),
