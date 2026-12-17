@@ -5,6 +5,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:qodwaa/app/app.dart';
 import 'package:qodwaa/app/dependencies.dart';
 import 'package:qodwaa/core/loading/cubit/loading_cubit.dart';
+import 'package:qodwaa/core/shared_preferences/prefs.dart';
 import 'package:qodwaa/core/theme/cubit/theme_cubit.dart';
 import 'package:qodwaa/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:qodwaa/features/persons/presentation/cubit/persons_cubit.dart';
@@ -23,9 +24,10 @@ void main() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   try {
+    await Prefs.init();
     await SupabaseService.initialize();
   } catch (e) {
-    debugPrint('🚨 Supabase initialization failed: $e');
+    debugPrint('🚨 Initialization failed: $e');
   } finally {
     debugPrint('👋 Removing splash screen...');
     FlutterNativeSplash.remove();

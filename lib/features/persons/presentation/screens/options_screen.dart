@@ -8,6 +8,7 @@ import 'package:qodwaa/features/home/presentation/screens/home_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qodwaa/core/theme/app_colors.dart';
 import 'package:qodwaa/core/utils/screen_dimensions.dart';
+import 'package:qodwaa/core/error/show_toast_snack_bar.dart';
 
 class OptionsScreen extends StatelessWidget {
   const OptionsScreen({super.key, required this.person});
@@ -105,17 +106,28 @@ class OptionsScreen extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 8.0, horizontal: 16.0),
-                                child: Text(
-                                  maxLines: 6,
-                                  overflow: TextOverflow.fade,
-                                  textAlign: TextAlign.center,
-                                  person.lineage,
-                                  style: TextStyle(
-                                    fontSize: responsiveFontSize(context, 14),
-                                    fontWeight: FontWeight.bold,
-                                    color: isDark
-                                        ? kDarkTextSecondary
-                                        : kLightTextSecondary,
+                                child: InkWell(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            DetailsScreen(person: person),
+                                      ),
+                                    );
+                                  },
+                                  child: Text(
+                                    maxLines: 6,
+                                    overflow: TextOverflow.fade,
+                                    textAlign: TextAlign.center,
+                                    person.lineage,
+                                    style: TextStyle(
+                                      fontSize: responsiveFontSize(context, 14),
+                                      fontWeight: FontWeight.bold,
+                                      color: isDark
+                                          ? kDarkTextSecondary
+                                          : kLightTextSecondary,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -156,6 +168,13 @@ class OptionsScreen extends StatelessWidget {
                                     subtitle: 'شاهد المقاطع والفيديوهات',
                                     icon: Icons.play_circle_outline,
                                     onTap: () {
+                                      if (person.videos.isEmpty) {
+                                        showToastSnackBar(
+                                          context,
+                                          message: 'سيتم إضافة المقاطع قريباً',
+                                        );
+                                        return;
+                                      }
                                       Navigator.push(
                                         context,
                                         FadePageRoute(
@@ -172,6 +191,14 @@ class OptionsScreen extends StatelessWidget {
                                     subtitle: 'اقرأ النصوص والتفاصيل',
                                     icon: Icons.description_outlined,
                                     onTap: () {
+                                      if (person.resources.isEmpty &&
+                                          person.stories.isEmpty) {
+                                        showToastSnackBar(
+                                          context,
+                                          message: 'سيتم إضافة النصوص قريباً',
+                                        );
+                                        return;
+                                      }
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(

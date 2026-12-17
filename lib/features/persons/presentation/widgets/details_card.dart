@@ -28,8 +28,8 @@ class DetailsCard extends StatelessWidget {
           title: CustomText(text: title),
           children: <Widget>[
             ListTile(
-              title: RichText(
-                text: TextSpan(
+              title: SelectableText.rich(
+                TextSpan(
                   children: parseContent(details, themeMode: themeMode),
                   style: const TextStyle(fontSize: 24),
                 ),

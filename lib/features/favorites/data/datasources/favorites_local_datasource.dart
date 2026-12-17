@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:qodwaa/core/shared_preferences/prefs.dart';
 import 'package:qodwaa/features/favorites/data/models/favorite_video_model.dart';
 
 abstract class FavoritesLocalDataSource {
@@ -12,9 +12,8 @@ class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
 
   @override
   Future<List<FavoriteVideoModel>> getFavoriteVideos() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_favKey);
-    if (jsonString != null) {
+    final jsonString = Prefs.getString(_favKey);
+    if (jsonString != null && jsonString.isNotEmpty) {
       final List<dynamic> jsonList = json.decode(jsonString);
       return jsonList.map((j) => FavoriteVideoModel.fromJson(j)).toList();
     }
@@ -23,8 +22,7 @@ class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
 
   @override
   Future<void> saveFavoriteVideos(List<FavoriteVideoModel> videos) async {
-    final prefs = await SharedPreferences.getInstance();
     final jsonList = videos.map((v) => v.toJson()).toList();
-    await prefs.setString(_favKey, json.encode(jsonList));
+    await Prefs.setString(_favKey, json.encode(jsonList));
   }
 }

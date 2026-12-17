@@ -22,11 +22,9 @@ class FavoritesState {
 
 class FavoritesCubit extends Cubit<FavoritesState> {
   FavoritesCubit({
-    required GetFavoriteVideos getFavoriteVideos,
-    required ToggleFavoriteVideo toggleFavoriteVideo,
-  })  : _getFavoriteVideos = getFavoriteVideos,
-        _toggleFavoriteVideo = toggleFavoriteVideo,
-        super(const FavoritesState());
+    required this._getFavoriteVideos,
+    required this._toggleFavoriteVideo,
+  })  : super(const FavoritesState());
 
   final GetFavoriteVideos _getFavoriteVideos;
   final ToggleFavoriteVideo _toggleFavoriteVideo;

@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:qodwaa/core/error/show_toast_snack_bar.dart';
 import 'package:qodwaa/core/widgets/custom_text.dart';
-import 'package:url_launcher/url_launcher.dart' as UrlLauncher;
+import 'package:url_launcher/url_launcher.dart' as url_launcher;
 
 class ResourceCard extends StatelessWidget {
   final String title;
   final String link;
 
   const ResourceCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.link,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +30,13 @@ class ResourceCard extends StatelessWidget {
         trailing: const Icon(Icons.open_in_new, size: 20),
         onLongPress: () {
           Clipboard.setData(ClipboardData(text: link));
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('تم نسخ الرابط')),
+          showToastSnackBar(
+            context, message: "تم نسخ الرابط بنجاح"
           );
         },
         onTap: () {
           if (link.isNotEmpty) {
-            UrlLauncher.launchUrl(Uri.parse(link));
+            url_launcher.launchUrl(Uri.parse(link));
           }
         },
       ),

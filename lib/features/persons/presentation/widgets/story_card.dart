@@ -28,9 +28,8 @@ class StoryCard extends StatelessWidget {
           title: CustomText(text: title),
           children: <Widget>[
             ListTile(
-              // title: CustomText(text:details,fontSize: 20,),
-              title: RichText(
-                text: TextSpan(
+              title: SelectableText.rich(
+                 TextSpan(
                   children: parseContent(content, themeMode: themeMode),
                   style: const TextStyle(fontSize: 24),
                 ),

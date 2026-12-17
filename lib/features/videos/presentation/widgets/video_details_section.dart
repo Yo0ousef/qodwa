@@ -1,10 +1,7 @@
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:qodwaa/core/error/show_toast_snack_bar.dart';
 import 'package:qodwaa/core/widgets/custom_text.dart';
 import 'package:qodwaa/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:qodwaa/features/videos/presentation/widgets/card_action_button.dart';
@@ -18,6 +15,7 @@ class VideoDetailsSection extends StatelessWidget {
   final bool isDark;
 
   const VideoDetailsSection({
+    super.key,
     required this.title,
     required this.link,
     required this.isFavorite,
@@ -61,15 +59,11 @@ class VideoDetailsSection extends StatelessWidget {
                     : (isDark ? Colors.white38 : Colors.black38),
                 onTap: () {
                   context.read<FavoritesCubit>().toggle(title, link);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        isFavorite
-                            ? 'تم الحذف من المفضلة'
-                            : 'تمت الإضافة إلى المفضلة',
-                      ),
-                      duration: const Duration(seconds: 1),
-                    ),
+                  showToastSnackBar(
+                    context,
+                    message: isFavorite
+                        ? 'تم الحذف من المفضلة'
+                        : 'تمت الإضافة إلى المفضلة',
                   );
                 },
               ),
