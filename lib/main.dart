@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,13 +28,24 @@ void main() async {
     await Prefs.init();
     await SupabaseService.initialize();
   } catch (e) {
-    debugPrint('🚨 Initialization failed: $e');
+    if (kDebugMode) {
+      debugPrint('🚨 Initialization failed: $e');
+    }
   } finally {
-    debugPrint('👋 Removing splash screen...');
+    if (kDebugMode) {
+      debugPrint('👋 Removing splash screen...');
+    }
     FlutterNativeSplash.remove();
   }
 
   final dependencies = AppDependencies();
+
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(
+      <String>['Vibes'],
+      await rootBundle.loadString('assets/fonts/OFL.txt'),
+    );
+  });
 
   runApp(
     MultiBlocProvider(

@@ -5,7 +5,6 @@ import 'package:qodwaa/core/widgets/theme_mode_background.dart';
 import 'package:qodwaa/features/persons/presentation/screens/details_screen.dart';
 import 'package:qodwaa/features/videos/presentation/screens/videos_screen.dart';
 import 'package:qodwaa/features/home/presentation/screens/home_screen.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:qodwaa/core/theme/app_colors.dart';
 import 'package:qodwaa/core/utils/screen_dimensions.dart';
 import 'package:qodwaa/core/error/show_toast_snack_bar.dart';
@@ -75,7 +74,8 @@ class OptionsScreen extends StatelessWidget {
                                   padding: const EdgeInsets.all(12.0),
                                   child: Text(
                                     firstWord,
-                                    style: GoogleFonts.vibes(
+                                    style: TextStyle(
+                                      fontFamily: 'Vibes',
                                       fontSize: responsiveFontSize(context, 48),
                                       fontWeight: FontWeight.bold,
                                       color: isDark

@@ -81,14 +81,15 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
         final List<Person> displayList = state.persons
             .where(
               (p) =>
-                  p.nickname.toLowerCase().contains(_searchQuery) ||
-                  p.name.toLowerCase().contains(_searchQuery),
+                  p.nickname.contains(_searchQuery) ||
+                  p.name.contains(_searchQuery),
             )
             .toList();
 
         return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
+        surfaceTintColor: Colors.transparent,
         leading: IconButton(
           icon: const Icon(Icons.home),
           onPressed: () {
@@ -124,71 +125,73 @@ class _BrowsingScreenState extends State<BrowsingScreen> {
           ),
         ),
       ),
-      body: ThemeModeBackground(
-        child: Directionality(
-          textDirection: TextDirection.rtl,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.0,
-              vertical: 8.0,
-            ),
-            child: CustomScrollView(
-              slivers: [
-                FilterCard(
-                  isMaleSelected: _isMaleSelected,
-                  screenContent: widget.title,
-                  selectMalesFunction: _selectMales,
-                  selectFemalesFunction: _selectFemales,
-                ),
-                if (state is PersonsLoading)
-                  Skeletonizer.sliver(
-                    enabled: true,
-                    effect: ShimmerEffect(
-                      baseColor: Colors.grey.shade300,
-                      highlightColor: Colors.grey.shade100,
-                    ),
-                    child: BrowsingScreenBody(
-                      list: List.generate(
-                        6,
-                        (index) => Person(
-                          id: index,
-                          name: 'اسم تجريبي',
-                          nickname: 'لقب تجريبي',
-                          lineage: '',
-                          looks: '',
-                          nameUi: '',
-                          sons: '',
-                          death: '',
-                          stories: {},
-                          resources: {},
-                          videos: {},
+      body: SafeArea(
+        child: ThemeModeBackground(
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
+              child: CustomScrollView(
+                slivers: [
+                  FilterCard(
+                    isMaleSelected: _isMaleSelected,
+                    screenContent: widget.title,
+                    selectMalesFunction: _selectMales,
+                    selectFemalesFunction: _selectFemales,
+                  ),
+                  if (state is PersonsLoading)
+                    Skeletonizer.sliver(
+                      enabled: true,
+                      effect: ShimmerEffect(
+                        baseColor: Colors.grey.shade300,
+                        highlightColor: Colors.grey.shade100,
+                      ),
+                      child: BrowsingScreenBody(
+                        list: List.generate(
+                          6,
+                          (index) => Person(
+                            id: index,
+                            name: 'اسم تجريبي',
+                            nickname: 'لقب تجريبي',
+                            lineage: '',
+                            looks: '',
+                            nameUi: '',
+                            sons: '',
+                            death: '',
+                            stories: {},
+                            resources: {},
+                            videos: {},
+                          ),
                         ),
                       ),
-                    ),
-                  )
-                else if (state is PersonsError && state.persons.isEmpty)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: CustomText(
-                        text: "خطأ في تحميل البيانات , حاول مره أخري",
-                        color: Colors.red.shade400,
+                    )
+                  else if (state is PersonsError && state.persons.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: CustomText(
+                          text: "خطأ في تحميل البيانات , حاول مره أخري",
+                          color: Colors.red.shade400,
+                        ),
                       ),
-                    ),
-                  )
-                else if (state.persons.isEmpty)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: CustomText(
-                        text: 'تأكد من إتصال الإنترنت',
-                        color: Colors.white,
+                    )
+                  else if (state.persons.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: CustomText(
+                          text: 'تأكد من إتصال الإنترنت',
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                  )
-                else
-                  BrowsingScreenBody(list: displayList),
-              ],
+                    )
+                  else
+                    BrowsingScreenBody(list: displayList),
+                ],
+              ),
             ),
           ),
         ),

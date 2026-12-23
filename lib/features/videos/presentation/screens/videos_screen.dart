@@ -59,9 +59,87 @@ class VideosScreen extends StatelessWidget {
                             key: const ValueKey('video_list_skeleton'),
                             itemCount: 4,
                             itemBuilder: (context, index) {
-                              return const VideoCard(
-                                title: 'عنوان تجريبي هنا',
-                                link: 'https://youtu.be/kPkXDbCCVxs',
+                              final isDark =
+                                  Theme.of(context).brightness == Brightness.dark;
+                              final bone = isDark
+                                  ? Colors.white.withValues(alpha: 0.08)
+                                  : Colors.black.withValues(alpha: 0.08);
+                              return Container(
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 12),
+                                decoration: BoxDecoration(
+                                  color: isDark
+                                      ? Colors.white.withValues(alpha: 0.05)
+                                      : Colors.white,
+                                  borderRadius: BorderRadius.circular(24),
+                                  border: Border.all(
+                                    color: isDark
+                                        ? Colors.white.withValues(alpha: 0.1)
+                                        : Colors.black.withValues(alpha: 0.05),
+                                    width: 1,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: isDark
+                                          ? Colors.black.withValues(alpha: 0.4)
+                                          : Colors.black.withValues(alpha: 0.08),
+                                      blurRadius: 24,
+                                      offset: const Offset(0, 12),
+                                    ),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(24),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      AspectRatio(
+                                        aspectRatio: 16 / 9,
+                                        child: Container(color: bone),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.all(20),
+                                        child: Column(
+                                          children: [
+                                            Container(
+                                              height: 18,
+                                              width: double.infinity,
+                                              decoration: BoxDecoration(
+                                                color: bone,
+                                                borderRadius: BorderRadius.circular(6),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8),
+                                            Container(
+                                              height: 18,
+                                              width: 150,
+                                              decoration: BoxDecoration(
+                                                color: bone,
+                                                borderRadius: BorderRadius.circular(6),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 18),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceAround,
+                                              children: List.generate(
+                                                3,
+                                                (_) => Container(
+                                                  height: 14,
+                                                  width: 72,
+                                                  decoration: BoxDecoration(
+                                                    color: bone,
+                                                    borderRadius: BorderRadius.circular(6),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               );
                             },
                           ),

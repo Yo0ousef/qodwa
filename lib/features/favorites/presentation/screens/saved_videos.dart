@@ -17,6 +17,7 @@ class SavedVideosScreen extends StatelessWidget {
       builder: (context, state) => ThemeModeBackground(
       child: Scaffold(
         appBar: AppBar(
+          surfaceTintColor: Colors.transparent,
           automaticallyImplyLeading: false,
           leading: IconButton(
             icon: const Icon(Icons.home),
